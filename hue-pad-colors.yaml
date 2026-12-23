@@ -1,6 +1,6 @@
 blueprint:
-  name: Hue Pad • Nine colors
-  description: Select the ZHA key sensors in reading order and a color light or light group. Each press preserves the light's brightness.
+  name: Hue Pad • Nine colors and off
+  description: Assign the nine color keys in reading order. The optional tenth button turns off the same light or group.
   domain: automation
   input:
     lamp:
@@ -109,6 +109,16 @@ blueprint:
       selector:
         color_rgb: {}
 
+    off_button:
+      name: "Key 10 • D6 / GPIO16 • Lights off"
+      description: Select the endpoint 11 button. Leave empty for a nine-key pad.
+      default: []
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: binary_sensor
+
 mode: restart
 triggers:
   - trigger: state
@@ -156,8 +166,20 @@ triggers:
     from: "off"
     to: "on"
     id: "key_9"
+  - trigger: state
+    entity_id: !input off_button
+    from: "off"
+    to: "on"
+    id: "lights_off"
 actions:
   - choose:
+      - conditions:
+          - condition: trigger
+            id: "lights_off"
+        sequence:
+          - action: light.turn_off
+            target:
+              entity_id: !input lamp
       - conditions:
           - condition: trigger
             id: "key_1"

@@ -1,6 +1,6 @@
 # Hue Pad
 
-A battery-powered, nine-key color selector for Philips Hue lights. Press a colored key to turn on a light or group in Home Assistant and set its color. Change any of the nine presets in Home Assistant without reflashing the pad.
+A battery-powered Philips Hue remote with nine color keys and an optional tenth button to turn the lights off. Press a colored key to turn on a light or group in Home Assistant and set its color. Change any of the nine presets in Home Assistant without reflashing the pad.
 
 The design uses a Seeed Studio XIAO ESP32-C6, hand-wired mechanical switches, and a 3D-printed case with a rear USB-C charging port. ESPHome reports key presses over Zigbee to ZHA. Home Assistant runs the color automation, so the lights can stay on their existing Hue integration.
 
@@ -15,7 +15,7 @@ The design uses a Seeed Studio XIAO ESP32-C6, hand-wired mechanical switches, an
 | File | Destination | Purpose |
 |---|---|---|
 | [hue-pad.yaml](hue-pad.yaml) | ESPHome Device Builder | Compile and flash this file to the XIAO over USB. |
-| [hue-pad-colors.yaml](hue-pad-colors.yaml) | Home Assistant | Create an automation that maps the nine key sensors to colors. |
+| [hue-pad-colors.yaml](hue-pad-colors.yaml) | Home Assistant | Create an automation that maps nine keys to colors and the tenth to lights off. |
 
 The firmware declares **ESPHome 2026.12.0 or later**. Check your installed version before building. You also need a Zigbee coordinator configured with [ZHA](https://www.home-assistant.io/integrations/zha/) and a color-capable light or light group in Home Assistant.
 
@@ -24,6 +24,7 @@ The firmware declares **ESPHome 2026.12.0 or later**. Check your installed versi
 | Quantity | Part |
 |---:|---|
 | 1 | Seeed Studio XIAO ESP32-C6 without headers |
+| 1 each | Normally open momentary push button and 1 kΩ series resistor for the optional off button |
 | 9 | Akko Creamy Cyan clicky switches |
 | 9 | Blank 1u MX-compatible keycaps in your preset colors |
 | 1 | MakerFocus 3.7 V, 3000 mAh rechargeable LiPo, nominally 65 × 35 × 10 mm |
@@ -42,7 +43,7 @@ The case measures **78 × 78 × 27.5 mm** before switches and keycaps. The [case
 1. Print the [switch sample](Case/ClipTest135.stl), [board mount](Case/BoardFitTest.stl), and [insert post](Case/InsertTest.stl) in the same PLA as the case. The current plate uses 14.00 mm square openings, 1.35 mm clip lips, and 19.05 mm key spacing.
 2. Print the tray upright and the plate face down with the ribs up. Check that the slicer preview preserves the 1.35 mm lips. Heat-set the inserts flush in the empty tray and let them cool.
 3. Seat the switches from the smooth side of the plate. Wire them using the table below with USB and battery power disconnected. Leave enough slack to lift the plate for servicing.
-4. Slide the USB end of the XIAO under the fixed tabs and snap the opposite end into the two flexible clips. Check the USB cable fits. Test all nine keys on USB power before fitting the battery.
+4. Slide the USB end of the XIAO under the fixed tabs and snap the opposite end into the two flexible clips. Check the USB cable fits. Test all installed buttons on USB power before fitting the battery.
 5. Disconnect USB. Verify connector polarity against [Seeed’s battery wiring guide](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/#battery-usage) before connecting the cell to the battery pads. Secure the pack flat between the guides with removable tape.
 6. Check that switch pins, solder joints, and wires clear the battery pouch. The plate should rest on the posts without pressure. Fit the four machine screws and tighten gently.
 
@@ -56,7 +57,17 @@ View the pad from above with USB-C at the back. Number the keys left to right, s
 | 🟢 **4 · Green**<br>D3 / GPIO21 | 🩵 **5 · Cyan**<br>D4 / GPIO22 | 🔵 **6 · Blue**<br>D5 / GPIO23 |
 | 🟣 **7 · Purple**<br>D8 / GPIO19 | 🩷 **8 · Pink**<br>D9 / GPIO20 | ⚪ **9 · Warm white**<br>D10 / GPIO18 |
 
-The bottom row starts at **D8**. D6 is unused. Key 1 uses D7. Key numbers match the Zigbee endpoint numbers in the firmware.
+The bottom row starts at **D8**. Key 1 uses D7. The nine color keys use Zigbee endpoints 1–9.
+
+### Key 10 · Lights off
+
+Connect a normally open momentary button to **D6 (GPIO16)** and the shared ground with power disconnected. D6 doubles as UART TX, so the series resistor limits current if the switch is held during startup. Keep UART logging off this pin.
+
+```text
+D6 (GPIO16) ----[ 1 kΩ ]---- push button ---- GND
+```
+
+The off button uses **endpoint 11**. Endpoint 10 remains the battery warning. The current case has no side cutout. You can leave D6 unconnected and the blueprint input empty until you fit a button.
 
 ## Battery monitoring
 
@@ -68,7 +79,7 @@ BAT+ ----[ 200 kΩ ]----+----[ 200 kΩ ]---- GND
                     A0 / D0 (GPIO0)
 ```
 
-Only the midpoint connects to A0. Never connect BAT+ directly to a GPIO. The divider draws about 10 µA at 4 V. With a 4.0 V cell, expect about 2.0 V at A0. Verify the wiring with a meter before relying on the readings.
+Only the midpoint connects to A0. Never connect BAT+ directly to a GPIO. The two 200 kΩ resistors draw about 10 µA at 4 V, including during sleep. With a 4.0 V cell, expect about 2.0 V at A0. Verify the wiring with a meter before relying on the readings.
 
 Every minute the XIAO averages 16 ADC samples. The [Zigbee Power Configuration cluster](https://esphome.io/components/zigbee/) reports an estimated percentage and voltage. In ZHA, look for voltage in the battery entity’s attributes. The percentage uses an approximate LiPo curve. Charging and load affect it. Ignore readings without a connected cell.
 
@@ -92,12 +103,14 @@ For a readable label, create a [Template sensor helper](https://www.home-assista
    esphome run hue-pad.yaml
    ```
 
-2. In Home Assistant, start adding a device through ZHA. Power up the pad and check that the device exposes the nine keys, the Needs charging binary sensor, and the battery entity. Press and release each key to identify its sensor before creating the automation.
+2. In Home Assistant, start adding a device through ZHA. Power up the pad and check that the device exposes the nine color keys, the endpoint 11 off button, the Needs charging binary sensor, and the battery entity. Press and release each key to identify its sensor before creating the automation.
 3. Copy [hue-pad-colors.yaml](hue-pad-colors.yaml) to `/config/blueprints/automation/hue_pad/hue-pad-colors.yaml`, creating the folder if necessary. Reload automations if the blueprint does not appear.
-4. Open **Settings → Automations & scenes → Blueprints** and create an automation from **Hue Pad • Nine colors**. Select the target light or group, assign the nine sensors in reading order, and save.
-5. Press each key and confirm that the intended light changes color. To change a preset later, edit the automation’s color picker for that key.
+4. Open **Settings → Automations & scenes → Blueprints** and create an automation from **Hue Pad • Nine colors and off**. Select the target light or group and assign the nine color sensors in reading order. For Key 10, select the endpoint 11 binary sensor and save.
+5. Press a color key, then Key 10 twice. The target should stay off after both presses. Press another color key to turn it back on. To change a preset later, edit the automation’s color picker for that key.
 
-The blueprint triggers on an `off` to `on` transition and calls `light.turn_on` with an RGB value. It leaves brightness unspecified. Warm white is an RGB preset. If the sensor changes state but the light does not respond, check the automation trace and the target light’s color support.
+For an existing installation, flash the updated firmware, replace the blueprint at the same path, reload automations, and edit the existing automation to assign Key 10.
+
+Each button triggers on an `off` to `on` transition. Key 10 calls `light.turn_off`. A color key calls `light.turn_on` with an RGB value. It leaves brightness unspecified. Warm white is an RGB preset. If the sensor changes state but the light does not respond, check the automation trace and the target light’s color support.
 
 ## Design files
 

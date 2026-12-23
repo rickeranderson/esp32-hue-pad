@@ -21,6 +21,7 @@ power_management:
     enable_light_sleep: true
 
 # BAT+ -- 200 kOhm -- A0/D0 -- 200 kOhm -- GND. Never wire BAT+ directly to A0.
+# Equal resistors halve the voltage. This divider draws 10 uA at 4 V, even in sleep.
 sensor:
   - platform: adc
     pin: GPIO0
@@ -187,3 +188,16 @@ binary_sensor:
     trigger_on_initial_state: true
     endpoint: 10
     report: force
+
+  # D6 / GPIO16 (UART TX) -- 1 kOhm -- normally open push button -- GND
+  - platform: gpio
+    name: "Key 10 - Lights off"
+    endpoint: 11
+    report: force
+    use_interrupt: false
+    pin:
+      number: GPIO16
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_off: 60ms
