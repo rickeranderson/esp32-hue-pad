@@ -1,0 +1,114 @@
+import FreeCAD as App, FreeCADGui as Gui, Part, MeshPart, glob, os
+V=App.Vector
+root=r'C:/Users/Rick/Documents/ESPHome_HueColorSelector/'
+out=root+'Case/'
+os.makedirs(out,exist_ok=True)
+doc=App.newDocument('HuePad')
+pitch=19.05
+opening=14.00
+clip_thickness=1.35
+relief=pitch-1.6
+H=26
+def box(x,y,z,w,d,h):
+    return Part.makeBox(w,d,h,V(x,y,z))
+def rounded(x,y,z,w,d,h,r):
+    a=box(x,y,z,w,d,h)
+    return a.makeFillet(r,[e for e in a.Edges if e.BoundBox.ZLength>h-.01])
+def cyl(x,y,z,r,h):
+    return Part.makeCylinder(r,h,V(x,y,z))
+# M2.5 heat-set insert, 3 mm long, 3.5 mm knurl OD
+insert_bore=3.10
+def socket(part,x,y,top):
+    r=insert_bore/2
+    return part.cut(cyl(x,y,top-10,1.45,11)).cut(cyl(x,y,top-4,r,5)).cut(Part.makeCone(r,r+.30,.30,V(x,y,top-.30)))
+base=rounded(0,0,0,78,78,H,7).cut(rounded(2.4,2.4,2.4,73.2,73.2,H,4.6))
+base=base.makeFillet(1.1,[e for e in base.Edges if e.BoundBox.ZMax<.01])
+plate=rounded(0,0,H,78,78,1.5,7)
+plate=plate.makeFillet(.55,[e for e in plate.Edges if e.BoundBox.ZMin>H+1.49])
+for x in (6,72):
+    for y in (6,72):
+        base=socket(base.fuse(cyl(x,y,2.3,4.35,H-2.3)),x,y,H)
+        plate=plate.cut(cyl(x,y,H-1,1.5,4))
+# stiffeners between switches
+for t in (39-pitch/2,39+pitch/2):
+    plate=plate.fuse(box(t-.8,8,H-2,1.6,62,2.1)).fuse(box(8,t-.8,H-2,62,1.6,2.1))
+keys=[]
+for x in (39-pitch,39,39+pitch):
+    for y in (39-pitch,39,39+pitch):
+        plate=plate.cut(box(x-opening/2,y-opening/2,H-1,opening,opening,4))
+        plate=plate.cut(box(x-relief/2,y-relief/2,H-1,relief,relief,2.5-clip_thickness))
+        keys.append(box(x-6.95,y-6.95,H-9,13.9,13.9,10.5))
+# battery locators, interrupted for lead exit
+for x in (4,72.5):
+    base=base.fuse(rounded(x,18,2,1.5,25,4,0.7))
+for y in (10.5,49):
+    base=base.fuse(rounded(15,y,2,48,1.5,4,.7))
+# XY bending beams, free through the floor. Headerless board.
+for x in (33,42):
+    for y in (55,69.4):
+        base=base.fuse(box(x,y,2,3,3,4))
+def hook(y,w,end,top):
+    pts=[V(29.7,y,7.43),V(end,y,7.43),V(end,y,7.73),V(29.7,y,top)]
+    return Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(0,w,0))
+for side in (0,1):
+    def hand(s):
+        return s.mirror(V(39,0,0),V(1,0,0)) if side else s
+    base=base.cut(hand(box(26.6,53.6,-1,4.2,17.4,4)))
+    beam=box(28.5,54.5,0,1.4,17,5)
+    beam=beam.fuse(box(28.5,54.5,4.9,1.4,2,3.9)).fuse(hook(55,0.95,30.93,8.8))
+    base=base.fuse(hand(beam))
+    # Rear guide and retaining lip
+    base=base.fuse(hand(box(27.7,71,2,2.2,4.8,6.8))).fuse(hand(hook(73.12,1,31.1,8.8)))
+    base=base.fuse(hand(box(32.2,75.15,2,2,0.8,5.25)))
+    base=base.fuse(hand(box(31.7,52,2,3,1.9,5.35)))
+# Rear USB shell plus 0.35 mm per side. Blind relief for cable moulding.
+def rear_slot(w,h,r,y):
+    cut=box(39-w/2,y,8.855-h/2,w,79-y,h)
+    return cut.makeFillet(r,[e for e in cut.Edges if e.BoundBox.YLength>1])
+base=base.cut(rear_slot(9.64,3.91,1.6,75)).cut(rear_slot(16,9,3,76.7))
+board=Part.read(glob.glob(root+'ESP32C6_Docs/*/*.step')[0])
+board.rotate(V(),V(1,1,1),120)
+board.translate(V(45.1114,62.7183,6.25))
+cell=box(6.5,13,3.4,65,35,10)
+def show(name,s,color,visible=True):
+    obj=doc.addObject('Part::Feature',name)
+    obj.Shape=s
+    obj.ViewObject.ShapeColor=color
+    obj.ViewObject.DisplayMode='Flat Lines'
+    obj.Visibility=visible
+    return obj
+def export(name,s):
+    assert s.isValid() and len(s.Solids)==1
+    mesh=MeshPart.meshFromShape(Shape=s,LinearDeflection=.04,AngularDeflection=.15,Relative=False)
+    print(name,mesh.isSolid(),round(s.Volume))
+    assert mesh.isSolid()
+    mesh.write(out+name+'.stl')
+base=base.removeSplitter()
+plate=plate.removeSplitter()
+print(board.BoundBox)
+for a,b in [(base,plate),(base,cell),(base,board),(plate,Part.makeCompound(keys)),(cell,Part.makeCompound(keys))]:
+    print('intersection',a.common(b).Volume)
+export('Tray',base)
+sample=socket(rounded(0,0,0,16,16,2,2).fuse(cyl(8,8,1.9,4.35,10.1)),8,8,12)
+export('InsertTest',sample)
+mount=base.common(box(23,51,-1,32,28,30))
+export('BoardFitTest',mount)
+flip=plate.copy()
+flip.rotate(V(39,39,0),V(1,0,0),180)
+flip.translate(V(0,0,H+1.5))
+export('SwitchPlate',flip)
+# Exact center switch with full surrounding ribs
+coupon=flip.common(box(39-(pitch+1.6)/2,39-(pitch+1.6)/2,-1,pitch+1.6,pitch+1.6,6)).removeSplitter()
+coupon.translate(V(-39,-39,0))
+export('ClipTest135',coupon)
+export('SwitchTest',coupon)
+show('Tray',base,(.13,.24,.31))
+show('SwitchPlate',plate,(.76,.84,.83))
+show('BatteryEnvelope',cell,(.75,.78,.81),False)
+show('XIAO',board,(.15,.55,.42),False)
+show('SwitchClearances',Part.makeCompound(keys),(.8,.55,.15),False)
+Part.makeCompound([base,plate]).exportStep(out+'HuePad.step')
+doc.recompute()
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+doc.saveAs(out+'HuePad.FCStd')

@@ -1,0 +1,242 @@
+blueprint:
+  name: Hue Pad • Nine colors
+  description: Select the ZHA key sensors in reading order and a color light or light group. Each press preserves the light's brightness.
+  domain: automation
+  input:
+    lamp:
+      name: Hue light or group
+      selector:
+        entity:
+          filter:
+            - domain: light
+    key_1:
+      name: "Key 1 • D0 / GPIO0 • Red"
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    color_1:
+      name: "Key 1 color"
+      default: [255,0,0]
+      selector:
+        color_rgb: {}
+    key_2:
+      name: "Key 2 • D1 / GPIO1 • Orange"
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    color_2:
+      name: "Key 2 color"
+      default: [255,90,0]
+      selector:
+        color_rgb: {}
+    key_3:
+      name: "Key 3 • D2 / GPIO2 • Yellow"
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    color_3:
+      name: "Key 3 color"
+      default: [255,210,0]
+      selector:
+        color_rgb: {}
+    key_4:
+      name: "Key 4 • D3 / GPIO21 • Green"
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    color_4:
+      name: "Key 4 color"
+      default: [0,255,0]
+      selector:
+        color_rgb: {}
+    key_5:
+      name: "Key 5 • D4 / GPIO22 • Cyan"
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    color_5:
+      name: "Key 5 color"
+      default: [0,255,255]
+      selector:
+        color_rgb: {}
+    key_6:
+      name: "Key 6 • D5 / GPIO23 • Blue"
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    color_6:
+      name: "Key 6 color"
+      default: [0,0,255]
+      selector:
+        color_rgb: {}
+    key_7:
+      name: "Key 7 • D8 / GPIO19 • Purple"
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    color_7:
+      name: "Key 7 color"
+      default: [150,0,255]
+      selector:
+        color_rgb: {}
+    key_8:
+      name: "Key 8 • D9 / GPIO20 • Pink"
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    color_8:
+      name: "Key 8 color"
+      default: [255,35,130]
+      selector:
+        color_rgb: {}
+    key_9:
+      name: "Key 9 • D10 / GPIO18 • Warm white"
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    color_9:
+      name: "Key 9 color"
+      default: [255,190,130]
+      selector:
+        color_rgb: {}
+
+mode: restart
+triggers:
+  - trigger: state
+    entity_id: !input key_1
+    from: "off"
+    to: "on"
+    id: "key_1"
+  - trigger: state
+    entity_id: !input key_2
+    from: "off"
+    to: "on"
+    id: "key_2"
+  - trigger: state
+    entity_id: !input key_3
+    from: "off"
+    to: "on"
+    id: "key_3"
+  - trigger: state
+    entity_id: !input key_4
+    from: "off"
+    to: "on"
+    id: "key_4"
+  - trigger: state
+    entity_id: !input key_5
+    from: "off"
+    to: "on"
+    id: "key_5"
+  - trigger: state
+    entity_id: !input key_6
+    from: "off"
+    to: "on"
+    id: "key_6"
+  - trigger: state
+    entity_id: !input key_7
+    from: "off"
+    to: "on"
+    id: "key_7"
+  - trigger: state
+    entity_id: !input key_8
+    from: "off"
+    to: "on"
+    id: "key_8"
+  - trigger: state
+    entity_id: !input key_9
+    from: "off"
+    to: "on"
+    id: "key_9"
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: "key_1"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lamp
+            data:
+              rgb_color: !input color_1
+      - conditions:
+          - condition: trigger
+            id: "key_2"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lamp
+            data:
+              rgb_color: !input color_2
+      - conditions:
+          - condition: trigger
+            id: "key_3"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lamp
+            data:
+              rgb_color: !input color_3
+      - conditions:
+          - condition: trigger
+            id: "key_4"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lamp
+            data:
+              rgb_color: !input color_4
+      - conditions:
+          - condition: trigger
+            id: "key_5"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lamp
+            data:
+              rgb_color: !input color_5
+      - conditions:
+          - condition: trigger
+            id: "key_6"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lamp
+            data:
+              rgb_color: !input color_6
+      - conditions:
+          - condition: trigger
+            id: "key_7"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lamp
+            data:
+              rgb_color: !input color_7
+      - conditions:
+          - condition: trigger
+            id: "key_8"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lamp
+            data:
+              rgb_color: !input color_8
+      - conditions:
+          - condition: trigger
+            id: "key_9"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lamp
+            data:
+              rgb_color: !input color_9
+

@@ -1,0 +1,134 @@
+# XIAO ESP32C6, USB flash. Each normally open switch closes to GND.
+esphome:
+  name: hue-pad
+  friendly_name: Hue Pad
+  min_version: 2026.12.0
+
+esp32:
+  variant: esp32c6
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+zigbee:
+  router: false
+  sleepy: true
+  power_source: BATTERY
+  polling_interval: 3s
+
+power_management:
+  - platform: esp32_power_management
+    enable_light_sleep: true
+
+# Sample all keys on loop ticks so GPIO edges during sleep aren't required.
+# Report immediately, then debounce the release.
+binary_sensor:
+  # D0 / GPIO0
+  - platform: gpio
+    name: "Key 1"
+    endpoint: 1
+    report: force
+    use_interrupt: false
+    pin:
+      number: GPIO0
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_off: 60ms
+  # D1 / GPIO1
+  - platform: gpio
+    name: "Key 2"
+    endpoint: 2
+    report: force
+    use_interrupt: false
+    pin:
+      number: GPIO1
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_off: 60ms
+  # D2 / GPIO2
+  - platform: gpio
+    name: "Key 3"
+    endpoint: 3
+    report: force
+    use_interrupt: false
+    pin:
+      number: GPIO2
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_off: 60ms
+  # D3 / GPIO21
+  - platform: gpio
+    name: "Key 4"
+    endpoint: 4
+    report: force
+    use_interrupt: false
+    pin:
+      number: GPIO21
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_off: 60ms
+  # D4 / GPIO22
+  - platform: gpio
+    name: "Key 5"
+    endpoint: 5
+    report: force
+    use_interrupt: false
+    pin:
+      number: GPIO22
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_off: 60ms
+  # D5 / GPIO23
+  - platform: gpio
+    name: "Key 6"
+    endpoint: 6
+    report: force
+    use_interrupt: false
+    pin:
+      number: GPIO23
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_off: 60ms
+  # D8 / GPIO19
+  - platform: gpio
+    name: "Key 7"
+    endpoint: 7
+    report: force
+    use_interrupt: false
+    pin:
+      number: GPIO19
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_off: 60ms
+  # D9 / GPIO20
+  - platform: gpio
+    name: "Key 8"
+    endpoint: 8
+    report: force
+    use_interrupt: false
+    pin:
+      number: GPIO20
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_off: 60ms
+  # D10 / GPIO18
+  - platform: gpio
+    name: "Key 9"
+    endpoint: 9
+    report: force
+    use_interrupt: false
+    pin:
+      number: GPIO18
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_off: 60ms
+

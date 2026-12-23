@@ -1,0 +1,78 @@
+# Hue Pad
+
+A battery-powered, nine-key color selector for Philips Hue lights. Press a colored key to turn on a light or group in Home Assistant and set its color. Change any of the nine presets in Home Assistant without reflashing the pad.
+
+The design uses a Seeed Studio XIAO ESP32-C6, hand-wired mechanical switches, and a 3D-printed case with a rear USB-C charging port. ESPHome reports key presses over Zigbee to ZHA. Home Assistant runs the color automation, so the lights can stay on their existing Hue integration.
+
+| Switch plate and tray | Inside the tray |
+|:---:|:---:|
+| ![FreeCAD model with nine switch openings](Case/Assembled.png) | ![Snap-in XIAO mount and battery space](Case/Interior.png) |
+
+**Prototype status** — The switch fit and XIAO retention clips passed physical tests. The heat-set insert fit, fully wired assembly, firmware build, ZHA discovery, and battery life still need verification. The images above are CAD previews.
+
+## Which YAML goes where?
+
+| File | Destination | Purpose |
+|---|---|---|
+| [hue-pad.yaml](hue-pad.yaml) | ESPHome Device Builder | Compile and flash this file to the XIAO over USB. |
+| [hue-pad-colors.yaml](hue-pad-colors.yaml) | Home Assistant | Create an automation that maps the nine key sensors to colors. |
+
+The firmware declares **ESPHome 2026.12.0 or later**. Check your installed version before building. You also need a Zigbee coordinator configured with [ZHA](https://www.home-assistant.io/integrations/zha/) and a color-capable light or light group in Home Assistant.
+
+## Parts
+
+| Quantity | Part |
+|---:|---|
+| 1 | Seeed Studio XIAO ESP32-C6 without headers |
+| 9 | Akko Creamy Cyan clicky switches |
+| 9 | Blank 1u MX-compatible keycaps in your preset colors |
+| 1 | MakerFocus 3.7 V, 3000 mAh rechargeable LiPo, nominally 65 × 35 × 10 mm |
+| 1 pair | 1.25 mm two-pin battery connector and matching lead |
+| 1 each | PLA [tray](Case/Tray.stl) and [switch plate](Case/SwitchPlate.stl) |
+| 4 each | M2.5 brass heat-set inserts, 3 mm long × 3.5 mm outside diameter, and M2.5 × 6 mm pan-head machine screws |
+| As needed | Insulated hookup wire, solder, and 1 mm removable battery mounting tape |
+
+See [parts.csv](parts.csv) for product links, [board documentation](ESP32C6_Docs/) for the pinout and schematic, and [battery references](Battery_Docs/) for the pack dimensions.
+
+## Print and assemble
+
+The case measures **78 × 78 × 27.5 mm** before switches and keycaps. The [case guide](Case/README.md) covers Bambu P1S settings, board installation, and assembly clearances.
+
+1. Print the [switch sample](Case/ClipTest135.stl), [board mount](Case/BoardFitTest.stl), and [insert post](Case/InsertTest.stl) in the same PLA as the case. The current plate uses 14.00 mm square openings, 1.35 mm clip lips, and 19.05 mm key spacing.
+2. Print the tray upright and the plate face down with the ribs up. Check that the slicer preview preserves the 1.35 mm lips. Heat-set the inserts flush in the empty tray and let them cool.
+3. Seat the switches from the smooth side of the plate. Wire them using the table below with USB and battery power disconnected. Leave enough slack to lift the plate for servicing.
+4. Slide the USB end of the XIAO under the fixed tabs and snap the opposite end into the two flexible clips. Check the USB cable fits. Test all nine keys on USB power before fitting the battery.
+5. Disconnect USB. Verify connector polarity against [Seeed’s battery wiring guide](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/#battery-usage) before connecting the cell to the battery pads. Secure the pack flat between the guides with removable tape.
+6. Check that switch pins, solder joints, and wires clear the battery pouch. The plate should rest on the posts without pressure. Fit the four machine screws and tighten gently.
+
+## Key layout and wiring
+
+View the pad from above with USB-C at the back. Number the keys left to right, starting at the top. Each switch connects its own GPIO to a shared GND wire. The firmware enables internal pull-ups and treats a closed switch as a press.
+
+| Left | Center | Right |
+|---|---|---|
+| 🔴 **1 · Red**<br>D0 / GPIO0 | 🟠 **2 · Orange**<br>D1 / GPIO1 | 🟡 **3 · Yellow**<br>D2 / GPIO2 |
+| 🟢 **4 · Green**<br>D3 / GPIO21 | 🩵 **5 · Cyan**<br>D4 / GPIO22 | 🔵 **6 · Blue**<br>D5 / GPIO23 |
+| 🟣 **7 · Purple**<br>D8 / GPIO19 | 🩷 **8 · Pink**<br>D9 / GPIO20 | ⚪ **9 · Warm white**<br>D10 / GPIO18 |
+
+The bottom row starts at **D8**. D6 and D7 are unused. Key numbers match the Zigbee endpoint numbers in the firmware.
+
+## Flash, pair, and assign colors
+
+1. Load [hue-pad.yaml](hue-pad.yaml) into ESPHome Device Builder, validate it, and install over a USB data cable. If using the ESPHome CLI from the repository root, run these commands with the board connected.
+
+   ```sh
+   esphome config hue-pad.yaml
+   esphome run hue-pad.yaml
+   ```
+
+2. In Home Assistant, start adding a device through ZHA. Power up the pad and check that the device exposes nine binary sensors. Press and release each key to identify its sensor before creating the automation.
+3. Copy [hue-pad-colors.yaml](hue-pad-colors.yaml) to `/config/blueprints/automation/hue_pad/hue-pad-colors.yaml`, creating the folder if necessary. Reload automations if the blueprint does not appear.
+4. Open **Settings → Automations & scenes → Blueprints** and create an automation from **Hue Pad • Nine colors**. Select the target light or group, assign the nine sensors in reading order, and save.
+5. Press each key and confirm that the intended light changes color. To change a preset later, edit the automation’s color picker for that key.
+
+The blueprint triggers on an `off` to `on` transition and calls `light.turn_on` with an RGB value. It leaves brightness unspecified. Warm white is an RGB preset. If the sensor changes state but the light does not respond, check the automation trace and the target light’s color support.
+
+## Design files
+
+Open [HuePad.FCStd](Case/HuePad.FCStd) in FreeCAD to inspect the assembly, or use the [STEP export](Case/HuePad.step) for the enclosure geometry. The [FreeCAD macro](Case/HuePad.FCMacro) regenerates the model. Set its `root` variable to your local checkout with a trailing slash before running it. It overwrites generated files in `Case/`.
