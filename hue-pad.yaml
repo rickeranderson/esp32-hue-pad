@@ -20,17 +20,64 @@ power_management:
   - platform: esp32_power_management
     enable_light_sleep: true
 
+# BAT+ -- 200 kOhm -- A0/D0 -- 200 kOhm -- GND. Never wire BAT+ directly to A0.
+sensor:
+  - platform: adc
+    pin: GPIO0
+    id: cell_voltage
+    name: "Battery voltage"
+    device_class: voltage
+    cluster: power_config
+    attenuation: 12db
+    samples: 16
+    update_interval: 60s
+    filters:
+      - multiply: 2.0
+    on_value:
+      then:
+        - lambda: |-
+            // Hysteresis avoids repeated alerts near the threshold.
+            if (!std::isfinite(x)) return;
+            bool low = id(needs_charge).has_state() && id(needs_charge).state;
+            if (x <= 3.60f) low = true;
+            if (x >= 3.75f) low = false;
+            id(needs_charge).publish_state(low);
+
+  - platform: copy
+    source_id: cell_voltage
+    name: "Battery"
+    device_class: battery
+    cluster: power_config
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    # Rough resting-voltage estimate for a single LiPo cell.
+    filters:
+      - calibrate_linear:
+          method: exact
+          datapoints:
+            - 3.30 -> 0
+            - 3.60 -> 10
+            - 3.70 -> 25
+            - 3.80 -> 50
+            - 3.90 -> 70
+            - 4.05 -> 90
+            - 4.20 -> 100
+      - clamp:
+          min_value: 0
+          max_value: 100
+      - round: 0
+
 # Sample all keys on loop ticks so GPIO edges during sleep aren't required.
 # Report immediately, then debounce the release.
 binary_sensor:
-  # D0 / GPIO0
+  # D7 / GPIO17
   - platform: gpio
     name: "Key 1"
     endpoint: 1
     report: force
     use_interrupt: false
     pin:
-      number: GPIO0
+      number: GPIO17
       mode: INPUT_PULLUP
       inverted: true
     filters:
@@ -132,3 +179,11 @@ binary_sensor:
     filters:
       - delayed_off: 60ms
 
+  # Separate from the nine key endpoints. ON means the cell needs charging.
+  - platform: template
+    id: needs_charge
+    name: "Needs charging"
+    device_class: battery
+    trigger_on_initial_state: true
+    endpoint: 10
+    report: force

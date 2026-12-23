@@ -30,6 +30,7 @@ The firmware declares **ESPHome 2026.12.0 or later**. Check your installed versi
 | 1 pair | 1.25 mm two-pin battery connector and matching lead |
 | 1 each | PLA [tray](Case/Tray.stl) and [switch plate](Case/SwitchPlate.stl) |
 | 4 each | M2.5 brass heat-set inserts, 3 mm long × 3.5 mm outside diameter, and M2.5 × 6 mm pan-head machine screws |
+| 2 | 200 kΩ resistors (1% recommended) for the battery divider |
 | As needed | Insulated hookup wire, solder, and 1 mm removable battery mounting tape |
 
 See [parts.csv](parts.csv) for product links, [board documentation](ESP32C6_Docs/) for the pinout and schematic, and [battery references](Battery_Docs/) for the pack dimensions.
@@ -51,11 +52,36 @@ View the pad from above with USB-C at the back. Number the keys left to right, s
 
 | Left | Center | Right |
 |---|---|---|
-| 🔴 **1 · Red**<br>D0 / GPIO0 | 🟠 **2 · Orange**<br>D1 / GPIO1 | 🟡 **3 · Yellow**<br>D2 / GPIO2 |
+| 🔴 **1 · Red**<br>D7 / GPIO17 | 🟠 **2 · Orange**<br>D1 / GPIO1 | 🟡 **3 · Yellow**<br>D2 / GPIO2 |
 | 🟢 **4 · Green**<br>D3 / GPIO21 | 🩵 **5 · Cyan**<br>D4 / GPIO22 | 🔵 **6 · Blue**<br>D5 / GPIO23 |
 | 🟣 **7 · Purple**<br>D8 / GPIO19 | 🩷 **8 · Pink**<br>D9 / GPIO20 | ⚪ **9 · Warm white**<br>D10 / GPIO18 |
 
-The bottom row starts at **D8**. D6 and D7 are unused. Key numbers match the Zigbee endpoint numbers in the firmware.
+The bottom row starts at **D8**. D6 is unused. Key 1 uses D7. Key numbers match the Zigbee endpoint numbers in the firmware.
+
+## Battery monitoring
+
+**Upgrading an existing pad? Move the signal wire for Key 1 from D0 to D7 (GPIO17).** Leave the shared ground in place. Disconnect USB and the battery before soldering. Wire two equal resistors as shown in [Seeed’s battery measurement guide](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/#reading-battery-voltage).
+
+```text
+BAT+ ----[ 200 kΩ ]----+----[ 200 kΩ ]---- GND
+                       |
+                    A0 / D0 (GPIO0)
+```
+
+Only the midpoint connects to A0. Never connect BAT+ directly to a GPIO. The divider draws about 10 µA at 4 V. With a 4.0 V cell, expect about 2.0 V at A0. Verify the wiring with a meter before relying on the readings.
+
+Every minute the XIAO averages 16 ADC samples. The [Zigbee Power Configuration cluster](https://esphome.io/components/zigbee/) reports an estimated percentage and voltage. In ZHA, look for voltage in the battery entity’s attributes. The percentage uses an approximate LiPo curve. Charging and load affect it. Ignore readings without a connected cell.
+
+**Needs charging** is a separate binary sensor on endpoint 10. It turns on at or below 3.60 V and clears at or above 3.75 V. Between those limits it keeps its last state, starting at Normal after a reboot in that band. These are reminder thresholds, not cell protection. The charging LED is wired to the charger chip, so voltage alone cannot identify active charging.
+
+### Optional Home Assistant power status
+
+For a readable label, create a [Template sensor helper](https://www.home-assistant.io/integrations/template/) named **Hue Pad Power Status**. Paste this into the state field, replacing the example entity ID with the endpoint 10 binary sensor from ZHA.
+
+```jinja
+{% set low = states('binary_sensor.hue_pad_needs_charging') %}
+{{ {'on': 'Needs charging', 'off': 'Normal'}.get(low, 'Unknown') }}
+```
 
 ## Flash, pair, and assign colors
 
@@ -66,7 +92,7 @@ The bottom row starts at **D8**. D6 and D7 are unused. Key numbers match the Zig
    esphome run hue-pad.yaml
    ```
 
-2. In Home Assistant, start adding a device through ZHA. Power up the pad and check that the device exposes nine binary sensors. Press and release each key to identify its sensor before creating the automation.
+2. In Home Assistant, start adding a device through ZHA. Power up the pad and check that the device exposes the nine keys, the Needs charging binary sensor, and the battery entity. Press and release each key to identify its sensor before creating the automation.
 3. Copy [hue-pad-colors.yaml](hue-pad-colors.yaml) to `/config/blueprints/automation/hue_pad/hue-pad-colors.yaml`, creating the folder if necessary. Reload automations if the blueprint does not appear.
 4. Open **Settings → Automations & scenes → Blueprints** and create an automation from **Hue Pad • Nine colors**. Select the target light or group, assign the nine sensors in reading order, and save.
 5. Press each key and confirm that the intended light changes color. To change a preset later, edit the automation’s color picker for that key.

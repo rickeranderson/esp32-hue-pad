@@ -10,7 +10,7 @@ blueprint:
           filter:
             - domain: light
     key_1:
-      name: "Key 1 • D0 / GPIO0 • Red"
+      name: "Key 1 • D7 / GPIO17 • Red"
       selector:
         entity:
           filter:
