@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Fox outline — geometric fox-head mark
+  Units: millimetres. Origin at the face centre.
+  +X right, +Y toward the ears (CAD). This file flips Y for screen display.
+  Recommended stroke: 0.80 mm outline, 0.60 mm inner ears, 0.50 mm eye radius.
+  Designed for a shallow inset / groove. Scale freely.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="-7.5 -8.2 15 15.7"
+     width="15mm"
+     height="15.7mm">
+  <g fill="none"
+     stroke="#111111"
+     stroke-linejoin="round"
+     stroke-linecap="round"
+     transform="scale(1,-1)">
+    <!-- Outer head -->
+    <polygon stroke-width="0.80"
+             points="
+               0.00,-6.40
+               2.15,-4.35
+               4.35,-2.15
+               5.65,-0.15
+               6.05,1.85
+               4.85,7.15
+               2.25,3.25
+               0.00,3.40
+              -2.25,3.25
+              -4.85,7.15
+              -6.05,1.85
+              -5.65,-0.15
+              -4.35,-2.15
+              -2.15,-4.35"/>
+    <!-- Inner ears -->
+    <polygon stroke-width="0.60"
+             points="
+              -4.55,2.55
+              -4.55,5.35
+              -3.15,2.95"/>
+    <polygon stroke-width="0.60"
+             points="
+               4.55,2.55
+               4.55,5.35
+               3.15,2.95"/>
+    <!-- Eyes -->
+    <circle cx="-2.05" cy="0.15" r="0.50" stroke-width="0.35"/>
+    <circle cx="2.05" cy="0.15" r="0.50" stroke-width="0.35"/>
+  </g>
+</svg>
