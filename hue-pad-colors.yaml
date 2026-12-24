@@ -10,7 +10,7 @@ blueprint:
           filter:
             - domain: light
     key_1:
-      name: "Key 1 • D7 / GPIO17 • Red"
+      name: "Key 1 • D7 / GPIO17"
       selector:
         entity:
           filter:
@@ -34,7 +34,7 @@ blueprint:
           min: 2000
           max: 6500
     key_2:
-      name: "Key 2 • D1 / GPIO1 • Orange"
+      name: "Key 2 • D1 / GPIO1"
       selector:
         entity:
           filter:
@@ -58,7 +58,7 @@ blueprint:
           min: 2000
           max: 6500
     key_3:
-      name: "Key 3 • D2 / GPIO2 • Yellow"
+      name: "Key 3 • D2 / GPIO2"
       selector:
         entity:
           filter:
@@ -82,7 +82,7 @@ blueprint:
           min: 2000
           max: 6500
     key_4:
-      name: "Key 4 • D3 / GPIO21 • Green"
+      name: "Key 4 • D3 / GPIO21"
       selector:
         entity:
           filter:
@@ -106,7 +106,7 @@ blueprint:
           min: 2000
           max: 6500
     key_5:
-      name: "Key 5 • D4 / GPIO22 • Cyan"
+      name: "Key 5 • D4 / GPIO22"
       selector:
         entity:
           filter:
@@ -130,7 +130,7 @@ blueprint:
           min: 2000
           max: 6500
     key_6:
-      name: "Key 6 • D5 / GPIO23 • Blue"
+      name: "Key 6 • D5 / GPIO23"
       selector:
         entity:
           filter:
@@ -154,7 +154,7 @@ blueprint:
           min: 2000
           max: 6500
     key_7:
-      name: "Key 7 • D8 / GPIO19 • Purple"
+      name: "Key 7 • D8 / GPIO19"
       selector:
         entity:
           filter:
@@ -178,7 +178,7 @@ blueprint:
           min: 2000
           max: 6500
     key_8:
-      name: "Key 8 • D9 / GPIO20 • Pink"
+      name: "Key 8 • D9 / GPIO20"
       selector:
         entity:
           filter:
@@ -202,7 +202,7 @@ blueprint:
           min: 2000
           max: 6500
     key_9:
-      name: "Key 9 • D10 / GPIO18 • Warm white"
+      name: "Key 9 • D10 / GPIO18"
       selector:
         entity:
           filter:
@@ -214,12 +214,12 @@ blueprint:
         color_rgb: {}
     white_9:
       name: "Key 9 • Use white light instead of RGB"
-      default: false
+      default: true
       selector:
         boolean: {}
     kelvin_9:
       name: "Key 9 • White light temperature"
-      default: 2700
+      default: 2000
       selector:
         color_temp:
           unit: kelvin
