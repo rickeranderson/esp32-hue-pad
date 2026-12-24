@@ -71,7 +71,7 @@ Connect a normally open momentary button to **D6 (GPIO16)** and the shared groun
 D6 (GPIO16) ----[ 1 kΩ ]---- push button ---- GND
 ```
 
-The off button uses **endpoint 11**. Endpoint 10 remains the battery warning. The current case has no side cutout. You can leave D6 unconnected and the blueprint input empty until you fit a button.
+The off button uses **endpoint 11**. Endpoint 10 remains the battery warning. The [left panel](Case/LeftPanel.png) has a 7.0 mm hole near the rear for a 6.6 mm mounting barrel. Print the [button fit test](Case/ButtonFitTest.stl) upright before printing the tray. The center hole matches the tray. You can leave D6 unconnected and the blueprint input empty until you fit a button.
 
 ### Rapid presses (diagnostic firmware)
 

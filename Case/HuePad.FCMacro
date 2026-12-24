@@ -72,6 +72,16 @@ def rear_slot(w,h,r,y):
     cut=box(39-w/2,y,8.855-h/2,w,79-y,h)
     return cut.makeFillet(r,[e for e in cut.Edges if e.BoundBox.YLength>1])
 base=base.cut(rear_slot(9.64,3.91,1.6,75)).cut(rear_slot(16,9,3,76.7))
+# Left panel, USB at rear. Horizontal bore and same-orientation fit sample.
+button_diameter=7.0
+def button_bore(y,z,d=button_diameter):
+    return Part.makeCylinder(d/2,5,V(-1,y,z),V(1,0,0))
+base=base.cut(button_bore(58,21.5))
+# Top notch marks the smallest hole. Same print orientation as tray.
+button_test=box(0,0,0,2.4,48,18).fuse(box(0,0,0,10,48,2.4))
+for y,d in [(8,6.8),(24,button_diameter),(40,7.2)]:
+    button_test=button_test.cut(button_bore(y,10,d))
+button_test=button_test.cut(button_bore(8,18,3)).removeSplitter()
 board=Part.read(glob.glob(root+'ESP32C6_Docs/*/*.step')[0])
 board.rotate(V(),V(1,1,1),120)
 board.translate(V(45.1114,62.7183,6.25))
@@ -99,6 +109,7 @@ print(board.BoundBox)
 for a,b in [(base,plate),(base,cell),(base,board),(plate,Part.makeCompound(keys)),(cell,Part.makeCompound(keys))]:
     print('intersection',a.common(b).Volume)
 export('Tray',base)
+export('ButtonFitTest',button_test)
 sample=socket(rounded(0,0,0,16,16,2,2).fuse(cyl(8,8,1.9,4.35,10.1)),8,8,12)
 export('InsertTest',sample)
 printkeeper=keeper.copy()

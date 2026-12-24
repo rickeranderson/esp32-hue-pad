@@ -10,6 +10,14 @@
 
 The orange [retainer](BoardRetainer.stl) fits between the GPIO headers. The blue-gray bars show the space reserved for jumper plugs. The light gray block represents the battery. Only the tray, switch plate, and retainer are printed for the finished case. The six screw heads are shown for assembly reference.
 
+## Left-side off button
+
+![Left panel with a 7.0 mm hole near the USB end](LeftPanel.png)
+
+With the USB port at the back, the left wall has a 7.0 mm hole centered 20 mm from the rear and 21.5 mm above the base. Print [ButtonFitTest.stl](ButtonFitTest.stl) upright using the tray settings. Starting at the notched end, the three holes measure 6.8, 7.0 and 7.2 mm in CAD. The center hole matches the tray and gives 0.20 mm nominal clearance per side. If a different hole fits better, set button_diameter in the macro to that size before regenerating the tray. Check the 6.6 mm barrel fits and the mounting hardware can grip the 2.4 mm wall. A 14 mm diameter by 17 mm deep space behind the wall clears the modeled parts. Check the actual terminals and wiring before assembly.
+
+## Assembly
+
 Before installing electronics, print InsertTest.stl and try one M2.5 insert (3 mm long, 3.5 mm knurl OD). The 3.10 mm trial bore is 4 mm deep with a 0.30 mm entry chamfer and 2.90 mm screw clearance to 10 mm total depth. Check against your supplier drawing. Heat-set all six inserts (four tall corner posts and two short board posts) flush in the bare tray and let them cool before assembly.
 
 1. Print ClipTest135.stl (also exported as SwitchTest.stl). It copies the center opening and ribs. Insert from the bed side. Check both clips latch and test for play in both directions. The 14.00 mm opening has a 1.35 mm lip. The perimeter remains 1.50 mm. ClipTest14 and ClipTest15 are older 14.15 mm openings. Reimport the new STL into any saved slicer project.
