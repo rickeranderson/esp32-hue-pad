@@ -8,6 +8,12 @@
 | **Two-screw board retainer** | **Rear USB-C access** |
 | ![Orange retainer between the two upright jumper rows on the test section](BoardMount.png) | ![Rear wall with the USB-C connector centered in its recess](USB-C.png) |
 
+| Front engraving | Underside engraving |
+|:---:|:---:|
+| ![Fox centered on the front wall](FoxAssembly.png) | ![Fox centered on the base](FoxBottom.png) |
+
+Both outlines are recessed 0.6 mm into the tray. The previews darken the grooves for visibility. The [front detail](FoxFront.png) is 19.35 mm wide and the underside mark is 29.03 mm wide. Keep [fox_outline.svg](fox_outline.svg) beside the FreeCAD macro when regenerating the model.
+
 The orange [retainer](BoardRetainer.stl) fits between the GPIO headers. The blue-gray bars show the space reserved for jumper plugs. The light gray block represents the battery. Only the tray, switch plate, and retainer are printed for the finished case. The six screw heads are shown for assembly reference.
 
 ## Left-side off button

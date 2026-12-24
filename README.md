@@ -10,6 +10,12 @@ The design uses a Seeed Studio XIAO ESP32-C6, hand-wired mechanical switches, an
 | **Two-screw board retainer** | **Rear USB-C access** |
 | ![Orange retainer between the two upright jumper rows on the test section](Case/BoardMount.png) | ![Rear wall with the USB-C connector centered in its recess](Case/USB-C.png) |
 
+| Front engraving | Underside engraving |
+|:---:|:---:|
+| ![Fox centered on the front wall](Case/FoxAssembly.png) | ![Fox centered on the base](Case/FoxBottom.png) |
+
+Both outlines are recessed 0.6 mm into the tray. The previews darken the grooves for visibility. The [front detail](Case/FoxFront.png) is 19.35 mm wide and the underside mark is 29.03 mm wide. Keep [fox_outline.svg](Case/fox_outline.svg) beside the FreeCAD macro when regenerating the model.
+
 The orange [retainer](Case/BoardRetainer.stl) fits between the GPIO headers. The blue-gray bars show the space reserved for jumper plugs. The light gray block represents the battery. Only the tray, switch plate, and retainer are printed for the finished case. The six screw heads are shown for assembly reference.
 
 **Prototype status** — The switches passed a physical fit test. The revised board retainer awaits testing. The heat-set insert fit, fully wired assembly, ZHA discovery, and battery life still need verification. The images above are CAD previews.

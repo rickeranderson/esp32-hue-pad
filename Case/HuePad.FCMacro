@@ -108,6 +108,38 @@ for a,b in [(keeper,board),(keeper,base),(keeper,plugs),(base,plugs),(plate,plug
 print(board.BoundBox)
 for a,b in [(base,plate),(base,cell),(base,board),(plate,Part.makeCompound(keys)),(cell,Part.makeCompound(keys))]:
     print('intersection',a.common(b).Volume)
+mount=base.common(box(17,50.7,-1,44,28,17))
+# Engrave the supplied fox. Its SVG stores polygon points in CAD coordinates.
+import xml.etree.ElementTree as ET
+fox_depth=0.6
+def fox_tool(scale):
+    strokes=[]
+    for node in ET.parse(out+'fox_outline.svg').iter():
+        tag=node.tag.split('}')[-1]
+        if tag not in ('polygon','circle'):
+            continue
+        half=float(node.get('stroke-width'))*scale/2
+        if tag=='polygon':
+            pts=[V(float(x)*scale,float(y)*scale,-.1) for x,y in (p.split(',') for p in node.get('points').split())]
+            wire=Part.makePolygon(pts+[pts[0]])
+            rings=[Part.Face(wire.makeOffset2D(d,0)) for d in (half,-half)]
+            outer,inner=sorted(rings,key=lambda f:-f.Area)
+            stroke=outer.cut(inner).extrude(V(0,0,fox_depth+.1))
+        else:
+            x,y,r=[float(node.get(k))*scale for k in ('cx','cy','r')]
+            stroke=cyl(x,y,-.1,r+half,fox_depth+.1).cut(cyl(x,y,-.2,r-half,fox_depth+.3))
+        strokes.append(stroke)
+    tool=strokes[0].multiFuse(strokes[1:]).removeSplitter()
+    assert tool.isValid() and len(strokes)==5
+    mid=tool.BoundBox.Center
+    tool.translate(V(-mid.x,-mid.y,0))
+    return tool
+front_fox=fox_tool(1.5)
+front_fox.rotate(V(),V(1,0,0),90)
+front_fox.translate(V(39,fox_depth-.1,H/2))
+bottom_fox=fox_tool(2.25)
+bottom_fox.translate(V(39,39,0))
+base=base.cut(front_fox).cut(bottom_fox).removeSplitter()
 export('Tray',base)
 export('ButtonFitTest',button_test)
 sample=socket(rounded(0,0,0,16,16,2,2).fuse(cyl(8,8,1.9,4.35,10.1)),8,8,12)
@@ -116,7 +148,6 @@ printkeeper=keeper.copy()
 printkeeper.rotate(V(39,58,0),V(1,0,0),180)
 printkeeper.translate(V(0,0,seat+3))
 export('BoardRetainer',printkeeper)
-mount=base.common(box(17,50.7,-1,44,28,17))
 export('BoardFitTest',mount)
 flip=plate.copy()
 flip.rotate(V(39,39,0),V(1,0,0),180)
