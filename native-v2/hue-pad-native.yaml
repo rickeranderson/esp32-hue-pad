@@ -1,0 +1,327 @@
+blueprint:
+  name: Hue Pad V2 • Native Zigbee remote
+  description: Select the native V2 remote and light. Keys 1–9 use RGB or Kelvin. Key 10 turns the light off.
+  domain: automation
+  input:
+    remote:
+      name: Hue Pad V2
+      selector:
+        device:
+          filter:
+            - integration: zha
+    lamp:
+      name: Hue light or group
+      selector:
+        entity:
+          filter:
+            - domain: light
+    color_1:
+      name: "Key 1 color"
+      default: [255,0,0]
+      selector:
+        color_rgb: {}
+    white_1:
+      name: "Key 1 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_1:
+      name: "Key 1 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+    color_2:
+      name: "Key 2 color"
+      default: [255,90,0]
+      selector:
+        color_rgb: {}
+    white_2:
+      name: "Key 2 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_2:
+      name: "Key 2 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+    color_3:
+      name: "Key 3 color"
+      default: [255,210,0]
+      selector:
+        color_rgb: {}
+    white_3:
+      name: "Key 3 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_3:
+      name: "Key 3 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+    color_4:
+      name: "Key 4 color"
+      default: [0,255,0]
+      selector:
+        color_rgb: {}
+    white_4:
+      name: "Key 4 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_4:
+      name: "Key 4 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+    color_5:
+      name: "Key 5 color"
+      default: [0,255,255]
+      selector:
+        color_rgb: {}
+    white_5:
+      name: "Key 5 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_5:
+      name: "Key 5 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+    color_6:
+      name: "Key 6 color"
+      default: [0,0,255]
+      selector:
+        color_rgb: {}
+    white_6:
+      name: "Key 6 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_6:
+      name: "Key 6 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+    color_7:
+      name: "Key 7 color"
+      default: [150,0,255]
+      selector:
+        color_rgb: {}
+    white_7:
+      name: "Key 7 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_7:
+      name: "Key 7 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+    color_8:
+      name: "Key 8 color"
+      default: [255,35,130]
+      selector:
+        color_rgb: {}
+    white_8:
+      name: "Key 8 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_8:
+      name: "Key 8 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+    color_9:
+      name: "Key 9 color"
+      default: [255,190,130]
+      selector:
+        color_rgb: {}
+    white_9:
+      name: "Key 9 • Use white light instead of RGB"
+      default: true
+      selector:
+        boolean: {}
+    kelvin_9:
+      name: "Key 9 • White light temperature"
+      default: 2000
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
+
+mode: restart
+variables:
+  presets:
+    key_1:
+      white: !input white_1
+      kelvin: !input kelvin_1
+      rgb: !input color_1
+    key_2:
+      white: !input white_2
+      kelvin: !input kelvin_2
+      rgb: !input color_2
+    key_3:
+      white: !input white_3
+      kelvin: !input kelvin_3
+      rgb: !input color_3
+    key_4:
+      white: !input white_4
+      kelvin: !input kelvin_4
+      rgb: !input color_4
+    key_5:
+      white: !input white_5
+      kelvin: !input kelvin_5
+      rgb: !input color_5
+    key_6:
+      white: !input white_6
+      kelvin: !input kelvin_6
+      rgb: !input color_6
+    key_7:
+      white: !input white_7
+      kelvin: !input kelvin_7
+      rgb: !input color_7
+    key_8:
+      white: !input white_8
+      kelvin: !input kelvin_8
+      rgb: !input color_8
+    key_9:
+      white: !input white_9
+      kelvin: !input kelvin_9
+      rgb: !input color_9
+triggers:
+  - trigger: event
+    event_type: zha_event
+    event_data:
+      device_id: !input remote
+      endpoint_id: 1
+      cluster_id: 6
+      command: "on"
+    id: "key_1"
+  - trigger: event
+    event_type: zha_event
+    event_data:
+      device_id: !input remote
+      endpoint_id: 2
+      cluster_id: 6
+      command: "on"
+    id: "key_2"
+  - trigger: event
+    event_type: zha_event
+    event_data:
+      device_id: !input remote
+      endpoint_id: 3
+      cluster_id: 6
+      command: "on"
+    id: "key_3"
+  - trigger: event
+    event_type: zha_event
+    event_data:
+      device_id: !input remote
+      endpoint_id: 4
+      cluster_id: 6
+      command: "on"
+    id: "key_4"
+  - trigger: event
+    event_type: zha_event
+    event_data:
+      device_id: !input remote
+      endpoint_id: 5
+      cluster_id: 6
+      command: "on"
+    id: "key_5"
+  - trigger: event
+    event_type: zha_event
+    event_data:
+      device_id: !input remote
+      endpoint_id: 6
+      cluster_id: 6
+      command: "on"
+    id: "key_6"
+  - trigger: event
+    event_type: zha_event
+    event_data:
+      device_id: !input remote
+      endpoint_id: 7
+      cluster_id: 6
+      command: "on"
+    id: "key_7"
+  - trigger: event
+    event_type: zha_event
+    event_data:
+      device_id: !input remote
+      endpoint_id: 8
+      cluster_id: 6
+      command: "on"
+    id: "key_8"
+  - trigger: event
+    event_type: zha_event
+    event_data:
+      device_id: !input remote
+      endpoint_id: 9
+      cluster_id: 6
+      command: "on"
+    id: "key_9"
+  - trigger: event
+    event_type: zha_event
+    event_data:
+      device_id: !input remote
+      endpoint_id: 11
+      cluster_id: 6
+      command: "off"
+    id: "lights_off"
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: "lights_off"
+        sequence:
+          - action: light.turn_off
+            target:
+              entity_id: !input lamp
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.id in presets and presets[trigger.id].white }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lamp
+            data:
+              color_temp_kelvin: "{{ presets[trigger.id].kelvin | int }}"
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.id in presets }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lamp
+            data:
+              rgb_color: "{{ presets[trigger.id].rgb }}"
