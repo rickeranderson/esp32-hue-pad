@@ -1,6 +1,6 @@
 # Hue Pad
 
-A battery-powered Philips Hue remote with nine color keys and an optional tenth button to turn the lights off. Press a colored key to turn on a light or group in Home Assistant and set its color. Change any of the nine presets in Home Assistant without reflashing the pad.
+A battery-powered Philips Hue remote with nine color keys and an optional tenth button to turn the lights off. Press a colored key to turn on a light or group in Home Assistant and set its RGB color or white light temperature. Change any of the nine presets in Home Assistant without reflashing the pad.
 
 The design uses a Seeed Studio XIAO ESP32-C6, hand-wired mechanical switches, and a 3D-printed case with a rear USB-C charging port. ESPHome reports key presses over Zigbee to ZHA. Home Assistant runs the color automation, so the lights can stay on their existing Hue integration.
 
@@ -110,11 +110,15 @@ For a readable label, create a [Template sensor helper](https://www.home-assista
 2. In Home Assistant, start adding a device through ZHA. Power up the pad and check that the device exposes the nine color keys, the endpoint 11 off button, the Needs charging binary sensor, and the battery entity. Press and release each key to identify its sensor before creating the automation.
 3. Copy [hue-pad-colors.yaml](hue-pad-colors.yaml) to `/config/blueprints/automation/hue_pad/hue-pad-colors.yaml`, creating the folder if necessary. Reload automations if the blueprint does not appear.
 4. Open **Settings → Automations & scenes → Blueprints** and create an automation from **Hue Pad • Nine colors and off**. Select the target light or group and assign the nine color sensors in reading order. For Key 10, select the endpoint 11 binary sensor and save.
-5. Press a color key, then Key 10 twice. The target should stay off after both presses. Press another color key to turn it back on. To change a preset later, edit the automation’s color picker for that key.
+5. Press a color key, then Key 10 twice. The target should stay off after both presses. Press another color key to turn it back on. Edit the automation to customize each preset.
 
-For an existing installation, flash the updated firmware, replace the blueprint at the same path, reload automations, and edit the existing automation to assign Key 10.
+### RGB colors and white light
 
-Each button triggers on an `off` to `on` transition. Key 10 calls `light.turn_off`. A color key calls `light.turn_on` with an RGB value. It leaves brightness unspecified. Warm white is an RGB preset. If the sensor changes state but the light does not respond, check the automation trace and the target light’s color support.
+To add temperature controls to an existing nine-color automation, replace the blueprint at the same path and reload automations. No firmware change is needed. Existing RGB presets stay active by default.
+
+For any key from 1 to 9, enable **Use white light instead of RGB** and choose a temperature supported by the light or group. Try 2700 K for warm white, 4000 K for neutral white, or 6500 K for cool daylight. For example, enable this on Key 9 to use the bulb’s white mode. Turn the option off to return to the saved RGB color.
+
+Each button triggers on an `off` to `on` transition. Key 10 calls `light.turn_off`. Keys 1–9 call `light.turn_on` with either `rgb_color` or `color_temp_kelvin` and leave brightness unspecified. If the sensor changes state but the light does not respond, check the automation trace and the target light’s color support.
 
 ## Design files
 

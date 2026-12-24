@@ -1,6 +1,6 @@
 blueprint:
   name: Hue Pad • Nine colors and off
-  description: Assign the nine color keys in reading order. The optional tenth button turns off the same light or group.
+  description: Assign keys 1–9 in reading order. Enable white light on any key to use its Kelvin setting instead of RGB. The optional tenth button turns off the same light or group.
   domain: automation
   input:
     lamp:
@@ -20,6 +20,19 @@ blueprint:
       default: [255,0,0]
       selector:
         color_rgb: {}
+    white_1:
+      name: "Key 1 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_1:
+      name: "Key 1 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
     key_2:
       name: "Key 2 • D1 / GPIO1 • Orange"
       selector:
@@ -31,6 +44,19 @@ blueprint:
       default: [255,90,0]
       selector:
         color_rgb: {}
+    white_2:
+      name: "Key 2 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_2:
+      name: "Key 2 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
     key_3:
       name: "Key 3 • D2 / GPIO2 • Yellow"
       selector:
@@ -42,6 +68,19 @@ blueprint:
       default: [255,210,0]
       selector:
         color_rgb: {}
+    white_3:
+      name: "Key 3 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_3:
+      name: "Key 3 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
     key_4:
       name: "Key 4 • D3 / GPIO21 • Green"
       selector:
@@ -53,6 +92,19 @@ blueprint:
       default: [0,255,0]
       selector:
         color_rgb: {}
+    white_4:
+      name: "Key 4 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_4:
+      name: "Key 4 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
     key_5:
       name: "Key 5 • D4 / GPIO22 • Cyan"
       selector:
@@ -64,6 +116,19 @@ blueprint:
       default: [0,255,255]
       selector:
         color_rgb: {}
+    white_5:
+      name: "Key 5 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_5:
+      name: "Key 5 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
     key_6:
       name: "Key 6 • D5 / GPIO23 • Blue"
       selector:
@@ -75,6 +140,19 @@ blueprint:
       default: [0,0,255]
       selector:
         color_rgb: {}
+    white_6:
+      name: "Key 6 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_6:
+      name: "Key 6 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
     key_7:
       name: "Key 7 • D8 / GPIO19 • Purple"
       selector:
@@ -86,6 +164,19 @@ blueprint:
       default: [150,0,255]
       selector:
         color_rgb: {}
+    white_7:
+      name: "Key 7 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_7:
+      name: "Key 7 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
     key_8:
       name: "Key 8 • D9 / GPIO20 • Pink"
       selector:
@@ -97,6 +188,19 @@ blueprint:
       default: [255,35,130]
       selector:
         color_rgb: {}
+    white_8:
+      name: "Key 8 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_8:
+      name: "Key 8 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
     key_9:
       name: "Key 9 • D10 / GPIO18 • Warm white"
       selector:
@@ -108,6 +212,19 @@ blueprint:
       default: [255,190,130]
       selector:
         color_rgb: {}
+    white_9:
+      name: "Key 9 • Use white light instead of RGB"
+      default: false
+      selector:
+        boolean: {}
+    kelvin_9:
+      name: "Key 9 • White light temperature"
+      default: 2700
+      selector:
+        color_temp:
+          unit: kelvin
+          min: 2000
+          max: 6500
 
     off_button:
       name: "Key 10 • D6 / GPIO16 • Lights off"
@@ -120,6 +237,44 @@ blueprint:
             - domain: binary_sensor
 
 mode: restart
+variables:
+  presets:
+    key_1:
+      white: !input white_1
+      kelvin: !input kelvin_1
+      rgb: !input color_1
+    key_2:
+      white: !input white_2
+      kelvin: !input kelvin_2
+      rgb: !input color_2
+    key_3:
+      white: !input white_3
+      kelvin: !input kelvin_3
+      rgb: !input color_3
+    key_4:
+      white: !input white_4
+      kelvin: !input kelvin_4
+      rgb: !input color_4
+    key_5:
+      white: !input white_5
+      kelvin: !input kelvin_5
+      rgb: !input color_5
+    key_6:
+      white: !input white_6
+      kelvin: !input kelvin_6
+      rgb: !input color_6
+    key_7:
+      white: !input white_7
+      kelvin: !input kelvin_7
+      rgb: !input color_7
+    key_8:
+      white: !input white_8
+      kelvin: !input kelvin_8
+      rgb: !input color_8
+    key_9:
+      white: !input white_9
+      kelvin: !input kelvin_9
+      rgb: !input color_9
 triggers:
   - trigger: state
     entity_id: !input key_1
@@ -181,84 +336,20 @@ actions:
             target:
               entity_id: !input lamp
       - conditions:
-          - condition: trigger
-            id: "key_1"
+          - condition: template
+            value_template: "{{ trigger.id in presets and presets[trigger.id].white }}"
         sequence:
           - action: light.turn_on
             target:
               entity_id: !input lamp
             data:
-              rgb_color: !input color_1
+              color_temp_kelvin: "{{ presets[trigger.id].kelvin | int }}"
       - conditions:
-          - condition: trigger
-            id: "key_2"
+          - condition: template
+            value_template: "{{ trigger.id in presets }}"
         sequence:
           - action: light.turn_on
             target:
               entity_id: !input lamp
             data:
-              rgb_color: !input color_2
-      - conditions:
-          - condition: trigger
-            id: "key_3"
-        sequence:
-          - action: light.turn_on
-            target:
-              entity_id: !input lamp
-            data:
-              rgb_color: !input color_3
-      - conditions:
-          - condition: trigger
-            id: "key_4"
-        sequence:
-          - action: light.turn_on
-            target:
-              entity_id: !input lamp
-            data:
-              rgb_color: !input color_4
-      - conditions:
-          - condition: trigger
-            id: "key_5"
-        sequence:
-          - action: light.turn_on
-            target:
-              entity_id: !input lamp
-            data:
-              rgb_color: !input color_5
-      - conditions:
-          - condition: trigger
-            id: "key_6"
-        sequence:
-          - action: light.turn_on
-            target:
-              entity_id: !input lamp
-            data:
-              rgb_color: !input color_6
-      - conditions:
-          - condition: trigger
-            id: "key_7"
-        sequence:
-          - action: light.turn_on
-            target:
-              entity_id: !input lamp
-            data:
-              rgb_color: !input color_7
-      - conditions:
-          - condition: trigger
-            id: "key_8"
-        sequence:
-          - action: light.turn_on
-            target:
-              entity_id: !input lamp
-            data:
-              rgb_color: !input color_8
-      - conditions:
-          - condition: trigger
-            id: "key_9"
-        sequence:
-          - action: light.turn_on
-            target:
-              entity_id: !input lamp
-            data:
-              rgb_color: !input color_9
-
+              rgb_color: "{{ presets[trigger.id].rgb }}"
