@@ -3,6 +3,11 @@ esphome:
   name: hue-pad
   friendly_name: Hue Pad
   min_version: 2026.12.0
+  on_boot:
+    priority: -100
+    then:
+      - binary_sensor.template.publish: {id: key_1, state: OFF}
+      - binary_sensor.template.publish: {id: key_9, state: OFF}
 
 esp32:
   variant: esp32c6
@@ -11,6 +16,7 @@ esp32:
     type: esp-idf
 
 zigbee:
+  id: pad_radio
   router: false
   sleepy: true
   power_source: BATTERY
@@ -69,20 +75,48 @@ sensor:
       - round: 0
 
 # Sample all keys on loop ticks so GPIO edges during sleep aren't required.
-# Report immediately, then debounce the release.
+# The two recovery keys generate a short pulse on solo release.
 binary_sensor:
   # D7 / GPIO17
-  - platform: gpio
+  - platform: template
+    id: key_1
     name: "Key 1"
     endpoint: 1
     report: force
+    # Gate only rising edges across all ten buttons. A rejected press
+    # must never cancel a pending release or extend the lockout.
+    filters: &key_filters
+      - lambda: |-
+          if (!x) return false;
+          const uint32_t now = millis();
+          if (now - id(last_key_ms) < 250U) return {};
+          id(last_key_ms) = now;
+          return true;
+      - delayed_off: 150ms
+  - platform: gpio
+    internal: true
+    id: raw_1
     use_interrupt: false
     pin:
       number: GPIO17
       mode: INPUT_PULLUP
       inverted: true
     filters:
-      - delayed_off: 60ms
+      - delayed_off: 15ms
+    on_press:
+      - if:
+          condition:
+            binary_sensor.is_on: raw_9
+          then:
+            - script.execute: hold_rejoin
+    on_release:
+      - script.stop: hold_rejoin
+      - lambda: |-
+          if (!id(chord_active)) {
+            id(key_1).publish_state(true);
+            id(key_1).publish_state(false);
+          }
+          if (!id(raw_9).state) id(chord_active) = false;
   # D1 / GPIO1
   - platform: gpio
     name: "Key 2"
@@ -93,8 +127,7 @@ binary_sensor:
       number: GPIO1
       mode: INPUT_PULLUP
       inverted: true
-    filters:
-      - delayed_off: 60ms
+    filters: *key_filters
   # D2 / GPIO2
   - platform: gpio
     name: "Key 3"
@@ -105,8 +138,7 @@ binary_sensor:
       number: GPIO2
       mode: INPUT_PULLUP
       inverted: true
-    filters:
-      - delayed_off: 60ms
+    filters: *key_filters
   # D3 / GPIO21
   - platform: gpio
     name: "Key 4"
@@ -117,8 +149,7 @@ binary_sensor:
       number: GPIO21
       mode: INPUT_PULLUP
       inverted: true
-    filters:
-      - delayed_off: 60ms
+    filters: *key_filters
   # D4 / GPIO22
   - platform: gpio
     name: "Key 5"
@@ -129,8 +160,7 @@ binary_sensor:
       number: GPIO22
       mode: INPUT_PULLUP
       inverted: true
-    filters:
-      - delayed_off: 60ms
+    filters: *key_filters
   # D5 / GPIO23
   - platform: gpio
     name: "Key 6"
@@ -141,8 +171,7 @@ binary_sensor:
       number: GPIO23
       mode: INPUT_PULLUP
       inverted: true
-    filters:
-      - delayed_off: 60ms
+    filters: *key_filters
   # D8 / GPIO19
   - platform: gpio
     name: "Key 7"
@@ -153,8 +182,7 @@ binary_sensor:
       number: GPIO19
       mode: INPUT_PULLUP
       inverted: true
-    filters:
-      - delayed_off: 60ms
+    filters: *key_filters
   # D9 / GPIO20
   - platform: gpio
     name: "Key 8"
@@ -165,20 +193,38 @@ binary_sensor:
       number: GPIO20
       mode: INPUT_PULLUP
       inverted: true
-    filters:
-      - delayed_off: 60ms
+    filters: *key_filters
   # D10 / GPIO18
-  - platform: gpio
+  - platform: template
+    id: key_9
     name: "Key 9"
     endpoint: 9
     report: force
+    filters: *key_filters
+  - platform: gpio
+    internal: true
+    id: raw_9
     use_interrupt: false
     pin:
       number: GPIO18
       mode: INPUT_PULLUP
       inverted: true
     filters:
-      - delayed_off: 60ms
+      - delayed_off: 15ms
+    on_press:
+      - if:
+          condition:
+            binary_sensor.is_on: raw_1
+          then:
+            - script.execute: hold_rejoin
+    on_release:
+      - script.stop: hold_rejoin
+      - lambda: |-
+          if (!id(chord_active)) {
+            id(key_9).publish_state(true);
+            id(key_9).publish_state(false);
+          }
+          if (!id(raw_1).state) id(chord_active) = false;
 
   # Separate from the nine key endpoints. ON means the cell needs charging.
   - platform: template
@@ -199,5 +245,33 @@ binary_sensor:
       number: GPIO16
       mode: INPUT_PULLUP
       inverted: true
-    filters:
-      - delayed_off: 60ms
+    filters: *key_filters
+
+globals:
+  # Unsigned elapsed time survives millis() rollover. Allow the first tap immediately.
+  - id: last_key_ms
+    type: uint32_t
+    initial_value: '0U - 250U'
+  - id: chord_active
+    type: bool
+    initial_value: 'false'
+
+script:
+  - id: hold_rejoin
+    mode: single
+    then:
+      - lambda: id(chord_active) = true;
+      - delay: 5s
+      # ESPHome ESP32 Zigbee parent recovery uses a local leave WITH rejoin.
+      # Never factory-reset or erase the network when the link is weak.
+      - lambda: |-
+          if (!id(raw_1).state || !id(raw_9).state) return;
+          if (!esp_zigbee_lock_acquire(pdMS_TO_TICKS(250))) return;
+          if (id(pad_radio).is_joined()) {
+            ezb_zdo_nwk_mgmt_leave_req_t req{};
+            req.dst_nwk_addr = ezb_nwk_get_short_address();
+            req.field.rejoin = true;
+            req.field.remove_children = false;
+            ezb_zdo_nwk_mgmt_leave_req(&req);
+          }
+          esp_zigbee_lock_release();

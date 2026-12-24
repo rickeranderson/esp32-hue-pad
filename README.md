@@ -12,7 +12,7 @@ The design uses a Seeed Studio XIAO ESP32-C6, hand-wired mechanical switches, an
 
 The orange [retainer](Case/BoardRetainer.stl) fits between the GPIO headers. The blue-gray bars show the space reserved for jumper plugs. The light gray block represents the battery. Only the tray, switch plate, and retainer are printed for the finished case. The six screw heads are shown for assembly reference.
 
-**Prototype status** — The switches passed a physical fit test. The revised board retainer awaits testing. The heat-set insert fit, fully wired assembly, firmware build, ZHA discovery, and battery life still need verification. The images above are CAD previews.
+**Prototype status** — The switches passed a physical fit test. The revised board retainer awaits testing. The heat-set insert fit, fully wired assembly, ZHA discovery, and battery life still need verification. The images above are CAD previews.
 
 ## Which YAML goes where?
 
@@ -72,6 +72,23 @@ D6 (GPIO16) ----[ 1 kΩ ]---- push button ---- GND
 ```
 
 The off button uses **endpoint 11**. Endpoint 10 remains the battery warning. The current case has no side cutout. You can leave D6 unconnected and the blueprint input empty until you fit a button.
+
+### Rapid presses (diagnostic firmware)
+
+All ten buttons share a 250 ms cooldown. After a key action is accepted, the pad ignores any additional key actions during that interval, including Lights off. Ignored actions are discarded and do not restart the timer. Keys 1 and 9 are evaluated on solo release. Other keys are evaluated on press. Releases always pass through the cooldown, with a 150 ms delay before the reported state returns to Off. The recovery shortcut bypasses this limit.
+
+To test, alternate two keys about half a second apart, then try a rapid burst. Wait one second and press a different key. Skipped taps during the burst are expected. A continuing loss of response after the pause is the fault being investigated.
+
+### Recover a weak Zigbee connection
+
+The firmware compiled with ESPHome 2026.12.2. The rejoin shortcut still needs a live ZHA test.
+
+Move the pad close to a powered router on the same ZHA network. Hold **Key 1 (top left) and Key 9 (bottom right) together for five seconds**, then release both. The pad requests a rejoin locally using its existing network credentials. It can do this even when button events are failing to reach Home Assistant. No pairing mode or factory reset is needed. A rejoin can select the same parent again.
+
+- Hold both continuously. Releasing either early cancels the timer. Both color actions are suppressed for overlapping presses.
+- Pressing either corner key alone sends its preset on release. Other keys still act on press.
+- Allow time to reconnect, then test a normal key. If recovery is already underway, the shortcut skips the extra request. Release both keys before retrying.
+- To add this shortcut to an existing pad, flash the updated `hue-pad.yaml` over USB. The Home Assistant blueprint and wiring stay the same.
 
 ## Battery monitoring
 
