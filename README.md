@@ -18,7 +18,8 @@ The orange [retainer](Case/BoardRetainer.stl) fits between the GPIO headers. The
 
 | File | Destination | Purpose |
 |---|---|---|
-| [hue-pad.yaml](hue-pad.yaml) | ESPHome Device Builder | Compile and flash this file to the XIAO over USB. |
+| [hue-pad-v1.yaml](hue-pad-v1.yaml) | ESPHome Device Builder | Original nine-key pad. Key 1 uses D0. No voltage divider or off button. |
+| [hue-pad-v2.yaml](hue-pad-v2.yaml) | ESPHome Device Builder | Key 1 uses D7. D0 reads battery voltage and D6 accepts the optional off button. |
 | [hue-pad-colors.yaml](hue-pad-colors.yaml) | Home Assistant | Create an automation that maps nine keys to colors and the tenth to lights off. |
 
 The firmware declares **ESPHome 2026.12.0 or later**. Check your installed version before building. You also need a Zigbee coordinator configured with [ZHA](https://www.home-assistant.io/integrations/zha/) and a color-capable light or light group in Home Assistant.
@@ -57,13 +58,13 @@ View the pad from above with USB-C at the back. Number the keys left to right, s
 
 | Left | Center | Right |
 |---|---|---|
-| 🔴 **1 · Red**<br>D7 / GPIO17 | 🟠 **2 · Orange**<br>D1 / GPIO1 | 🟡 **3 · Yellow**<br>D2 / GPIO2 |
+| 🔴 **1 · Red**<br>V1 D0 / GPIO0<br>V2 D7 / GPIO17 | 🟠 **2 · Orange**<br>D1 / GPIO1 | 🟡 **3 · Yellow**<br>D2 / GPIO2 |
 | 🟢 **4 · Green**<br>D3 / GPIO21 | 🩵 **5 · Cyan**<br>D4 / GPIO22 | 🔵 **6 · Blue**<br>D5 / GPIO23 |
 | 🟣 **7 · Purple**<br>D8 / GPIO19 | 🩷 **8 · Pink**<br>D9 / GPIO20 | ⚪ **9 · Warm white**<br>D10 / GPIO18 |
 
-The bottom row starts at **D8**. Key 1 uses D7. The nine color keys use Zigbee endpoints 1–9.
+The bottom row starts at **D8**. V1 leaves D6 and D7 unused. The nine color keys use Zigbee endpoints 1–9.
 
-### Key 10 · Lights off
+### Key 10 · Lights off (V2 only)
 
 Connect a normally open momentary button to **D6 (GPIO16)** and the shared ground with power disconnected. D6 doubles as UART TX, so the series resistor limits current if the switch is held during startup. Keep UART logging off this pin.
 
@@ -81,7 +82,7 @@ The **7.0 mm** opening allows 0.20 mm of nominal clearance per side for a 6.6 mm
 
 ### Rapid presses (diagnostic firmware)
 
-All ten buttons share a 250 ms cooldown. After a key action is accepted, the pad ignores any additional key actions during that interval, including Lights off. Ignored actions are discarded and do not restart the timer. Keys 1 and 9 are evaluated on solo release. Other keys are evaluated on press. Releases always pass through the cooldown, with a 150 ms delay before the reported state returns to Off. The recovery shortcut bypasses this limit.
+All buttons on either version share a 250 ms cooldown. After a key action is accepted, the pad ignores any additional key actions during that interval, including Lights off. Ignored actions are discarded and do not restart the timer. Keys 1 and 9 are evaluated on solo release. Other keys are evaluated on press. Releases always pass through the cooldown, with a 150 ms delay before the reported state returns to Off. The recovery shortcut bypasses this limit.
 
 To test, alternate two keys about half a second apart, then try a rapid burst. Wait one second and press a different key. Skipped taps during the burst are expected. A continuing loss of response after the pause is the fault being investigated.
 
@@ -94,11 +95,11 @@ Move the pad close to a powered router on the same ZHA network. Hold **Key 1 (to
 - Hold both continuously. Releasing either early cancels the timer. Both color actions are suppressed for overlapping presses.
 - Pressing either corner key alone sends its preset on release. Other keys still act on press.
 - Allow time to reconnect, then test a normal key. If recovery is already underway, the shortcut skips the extra request. Release both keys before retrying.
-- To add this shortcut to an existing pad, flash the updated `hue-pad.yaml` over USB. The Home Assistant blueprint and wiring stay the same.
+- To add this shortcut to an existing pad, flash the firmware for your wiring over USB. The Home Assistant blueprint and wiring stay the same.
 
-## Battery monitoring
+## Battery monitoring (V2 only)
 
-**Upgrading an existing pad? Move the signal wire for Key 1 from D0 to D7 (GPIO17).** Leave the shared ground in place. Disconnect USB and the battery before soldering. Wire two equal resistors as shown in [Seeed’s battery measurement guide](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/#reading-battery-voltage).
+**Converting V1 wiring to V2? Move the signal wire for Key 1 from D0 to D7 (GPIO17).** Leave the shared ground in place. Disconnect USB and the battery before soldering. Wire two equal resistors as shown in [Seeed’s battery measurement guide](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/#reading-battery-voltage).
 
 ```text
 BAT+ ----[ 200 kΩ ]----+----[ 200 kΩ ]---- GND
@@ -123,17 +124,17 @@ For a readable label, create a [Template sensor helper](https://www.home-assista
 
 ## Flash, pair, and assign colors
 
-1. Load [hue-pad.yaml](hue-pad.yaml) into ESPHome Device Builder, validate it, and install over a USB data cable. If using the ESPHome CLI from the repository root, run these commands with the board connected.
+1. Load the V1 or V2 YAML matching your wiring into ESPHome Device Builder, validate it, and install over a USB data cable. If using the ESPHome CLI from the repository root, use the commands below for V1. Substitute `hue-pad-v2.yaml` in both commands for V2.
 
    ```sh
-   esphome config hue-pad.yaml
-   esphome run hue-pad.yaml
+   esphome config hue-pad-v1.yaml
+   esphome run hue-pad-v1.yaml
    ```
 
-2. In Home Assistant, start adding a device through ZHA. Power up the pad and check that the device exposes the nine color keys, the endpoint 11 off button, the Needs charging binary sensor, and the battery entity. Press and release each key to identify its sensor before creating the automation.
+2. In Home Assistant, start adding a device through ZHA. Power up the pad and check that the device exposes the nine color keys. V2 also exposes the endpoint 11 off button, the Needs charging binary sensor, and the battery entity. Press and release each key to identify its sensor before creating the automation.
 3. Copy [hue-pad-colors.yaml](hue-pad-colors.yaml) to `/config/blueprints/automation/hue_pad/hue-pad-colors.yaml`, creating the folder if necessary. Reload automations if the blueprint does not appear.
-4. Open **Settings → Automations & scenes → Blueprints** and create an automation from **Hue Pad • Nine colors and off**. Select the target light or group and assign the nine color sensors in reading order. For Key 10, select the endpoint 11 binary sensor and save.
-5. Press a color key, then Key 10 twice. The target should stay off after both presses. Press another color key to turn it back on. Edit the automation to customize each preset.
+4. Open **Settings → Automations & scenes → Blueprints** and create an automation from **Hue Pad • Nine colors and off**. Select the target light or group and assign the nine color sensors in reading order. Leave Key 10 blank for V1. For V2 with the off button installed, select endpoint 11. Save the automation.
+5. Check each color key. If fitted, press Key 10 twice. The target should stay off after both presses. Press another color key to turn it back on. Edit the automation to customize each preset.
 
 ### RGB colors and white light
 
