@@ -26,7 +26,11 @@ The model leaves a 14 mm diameter space extending 17 mm inward from the wall. Ch
 
 ## Assembly
 
-Before installing electronics, print InsertTest.stl and try one M2.5 insert (3 mm long, 3.5 mm knurl OD). The 3.10 mm trial bore is 4 mm deep with a 0.30 mm entry chamfer and 2.90 mm screw clearance to 10 mm total depth. Check against your supplier drawing. Heat-set all six inserts (four tall corner posts and two short board posts) flush in the bare tray and let them cool before assembly.
+Print [InsertTest.stl](InsertTest.stl) before the tray. All six posts use a **3.16 mm bore**, 4 mm deep, with a 0.30 mm entry chamfer. The 2.90 mm screw clearance extends to 10 mm total depth in the corner posts and 8 mm in the retainer posts.
+
+The inserts measured 3.14 mm. The previous print needed a drill bit measuring 3.16 mm to seat them before heat pressing. Printed holes can still come out undersized. Check that the insert starts square and the knurls grip after cooling. If the full knurled body slides in freely while cold, use a smaller `insert_bore` in the macro and retest.
+
+Heat-set all six inserts (four tall corner posts and two short board posts) flush in the bare tray and let them cool before assembly.
 
 1. Print ClipTest135.stl (also exported as SwitchTest.stl). It copies the center opening and ribs. Insert from the bed side. Check both clips latch and test for play in both directions. The 14.00 mm opening has a 1.35 mm lip. The perimeter remains 1.50 mm. ClipTest14 and ClipTest15 are older 14.15 mm openings. Reimport the new STL into any saved slicer project.
 2. Print the plate and test piece ribs up. To target the lip height, try a 0.15 mm first layer and 0.10 mm subsequent layers. Check in preview that the lip ends at 1.35 mm. Inspect for first-layer flare if the switch binds. For the upright tray start with a P1S 0.4 mm nozzle, 0.20 mm layers, 4 walls and 20% gyroid. Inspect the USB bridge. No supports intended.

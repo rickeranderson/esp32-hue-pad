@@ -16,8 +16,8 @@ def rounded(x,y,z,w,d,h,r):
     return a.makeFillet(r,[e for e in a.Edges if e.BoundBox.ZLength>h-.01])
 def cyl(x,y,z,r,h):
     return Part.makeCylinder(r,h,V(x,y,z))
-# M2.5 heat-set insert, 3 mm long, 3.5 mm knurl OD
-insert_bore=3.10
+# M2.5 heat-set insert, 3 mm long, 3.16 mm bore matches the measured drill bit
+insert_bore=3.16
 def socket(part,x,y,top,depth=10):
     r=insert_bore/2
     return part.cut(cyl(x,y,top-depth,1.45,depth+1)).cut(cyl(x,y,top-4,r,5)).cut(Part.makeCone(r,r+.30,.30,V(x,y,top-.30)))

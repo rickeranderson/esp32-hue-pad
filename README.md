@@ -34,7 +34,7 @@ The firmware declares **ESPHome 2026.12.0 or later**. Check your installed versi
 | 1 | MakerFocus 3.7 V, 3000 mAh rechargeable LiPo, nominally 65 × 35 × 10 mm |
 | 1 pair | 1.25 mm two-pin battery connector and matching lead |
 | 1 each | PLA [tray](Case/Tray.stl), [board retainer](Case/BoardRetainer.stl) and [switch plate](Case/SwitchPlate.stl) |
-| 6 each | M2.5 brass heat-set inserts, 3 mm long × 3.5 mm outside diameter, and M2.5 × 6 mm pan-head machine screws |
+| 6 each | M2.5 brass heat-set inserts, 3 mm long (3.14 mm measured diameter, 3.16 mm CAD bore), and M2.5 × 6 mm pan-head machine screws |
 | 2 | 200 kΩ resistors (1% recommended) for the battery divider |
 | As needed | Insulated hookup wire, solder, and 1 mm removable battery mounting tape |
 
