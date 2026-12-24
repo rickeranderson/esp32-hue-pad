@@ -73,13 +73,13 @@ def rear_slot(w,h,r,y):
     return cut.makeFillet(r,[e for e in cut.Edges if e.BoundBox.YLength>1])
 base=base.cut(rear_slot(9.64,3.91,1.6,75)).cut(rear_slot(16,9,3,76.7))
 # Left panel, USB at rear. Horizontal bore and same-orientation fit sample.
-button_diameter=7.0
+button_diameter=6.9
 def button_bore(y,z,d=button_diameter):
     return Part.makeCylinder(d/2,5,V(-1,y,z),V(1,0,0))
 base=base.cut(button_bore(58,21.5))
 # Top notch marks the smallest hole. Same print orientation as tray.
 button_test=box(0,0,0,2.4,48,18).fuse(box(0,0,0,10,48,2.4))
-for y,d in [(8,6.8),(24,button_diameter),(40,7.2)]:
+for y,d in [(8,6.8),(24,button_diameter),(40,7.0)]:
     button_test=button_test.cut(button_bore(y,10,d))
 button_test=button_test.cut(button_bore(8,18,3)).removeSplitter()
 board=Part.read(glob.glob(root+'ESP32C6_Docs/*/*.step')[0])

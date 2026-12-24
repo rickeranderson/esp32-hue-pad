@@ -12,15 +12,15 @@ The orange [retainer](BoardRetainer.stl) fits between the GPIO headers. The blue
 
 ## Left-side off button
 
-| Left wall · 7.0 mm opening | Button fit test · center hole matches the tray |
+| Left wall · 6.9 mm opening | Button fit test · center hole matches the tray |
 |:---:|:---:|
-| ![7.0 mm mounting hole near the rear of the left wall](LeftPanel.png) | ![From the notched end, the holes are 6.8, 7.0 and 7.2 mm](ButtonFitTest.png) |
+| ![6.9 mm mounting hole near the rear of the left wall](LeftPanel.png) | ![From the notched end, the holes are 6.8, 6.9 and 7.0 mm](ButtonFitTest.png) |
 
 With USB-C at the back, the hole center is **20 mm from the rear edge** and **21.5 mm above the base**. The wall is 2.4 mm thick.
 
 1. Print [ButtonFitTest.stl](ButtonFitTest.stl) upright on its flat foot using the same settings as the tray. The size labels appear only in the rendering.
-2. Start with the **7.0 mm center hole**. A 6.6 mm barrel has 0.20 mm nominal clearance per side. Check that the barrel slides through without forcing it and the fastener grips the wall.
-3. For a tighter fit, try **6.8 mm** under the notch. For more clearance, try **7.2 mm** at the opposite end. If another size works better, set `button_diameter` in [HuePad.FCMacro](HuePad.FCMacro) to that diameter and regenerate the tray before printing.
+2. Start with the **6.9 mm center hole**. A 6.6 mm barrel has 0.15 mm nominal clearance per side. Check that the barrel slides through without forcing it and the fastener grips the wall.
+3. For a tighter fit, try **6.8 mm** under the notch. For more clearance, try **7.0 mm** at the opposite end. If another size works better, set `button_diameter` in [HuePad.FCMacro](HuePad.FCMacro) to that diameter and regenerate the tray before printing.
 
 The model leaves a 14 mm diameter space extending 17 mm inward from the wall. Check that the actual button body, terminals and wires clear the board retainer and switches before closing the case.
 

@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('FreeCAD Model'),'2;1');
-FILE_NAME('Open CASCADE Shape Model','2026-12-23T22:15:51',('FreeCAD'),(
+FILE_NAME('Open CASCADE Shape Model','2026-12-23T22:45:56',('FreeCAD'),(
     'FreeCAD'),'Open CASCADE STEP processor 7.8','FreeCAD','Unknown');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
@@ -14,8 +14,8 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('Open CASCADE STEP translator 7.8 5',
-  'Open CASCADE STEP translator 7.8 5','',(#8));
+#7 = PRODUCT('Open CASCADE STEP translator 7.8 6',
+  'Open CASCADE STEP translator 7.8 6','',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #10 = SHAPE_REPRESENTATION('',(#11,#15,#5580,#9190),#10354);
@@ -81,8 +81,8 @@ DATA;
 #54 = ORIENTED_EDGE('',*,*,#55,.F.);
 #55 = EDGE_CURVE('',#56,#56,#58,.T.);
 #56 = VERTEX_POINT('',#57);
-#57 = CARTESIAN_POINT('',(0.,58.,25.));
-#58 = CIRCLE('',#59,3.5);
+#57 = CARTESIAN_POINT('',(0.,58.,24.95));
+#58 = CIRCLE('',#59,3.45);
 #59 = AXIS2_PLACEMENT_3D('',#60,#61,#62);
 #60 = CARTESIAN_POINT('',(0.,58.,21.5));
 #61 = DIRECTION('',(1.,0.,0.));
@@ -197,8 +197,8 @@ DATA;
 #170 = ORIENTED_EDGE('',*,*,#171,.F.);
 #171 = EDGE_CURVE('',#172,#172,#174,.T.);
 #172 = VERTEX_POINT('',#173);
-#173 = CARTESIAN_POINT('',(2.4,58.,25.));
-#174 = CIRCLE('',#175,3.5);
+#173 = CARTESIAN_POINT('',(2.4,58.,24.95));
+#174 = CIRCLE('',#175,3.45);
 #175 = AXIS2_PLACEMENT_3D('',#176,#177,#178);
 #176 = CARTESIAN_POINT('',(2.4,58.,21.5));
 #177 = DIRECTION('',(1.,0.,0.));
@@ -206,12 +206,12 @@ DATA;
 #179 = ORIENTED_EDGE('',*,*,#180,.F.);
 #180 = EDGE_CURVE('',#56,#172,#181,.T.);
 #181 = LINE('',#182,#183);
-#182 = CARTESIAN_POINT('',(-1.,58.,25.));
+#182 = CARTESIAN_POINT('',(-1.,58.,24.95));
 #183 = VECTOR('',#184,1.);
 #184 = DIRECTION('',(1.,0.,0.));
 #185 = ORIENTED_EDGE('',*,*,#55,.T.);
 #186 = ORIENTED_EDGE('',*,*,#180,.T.);
-#187 = CYLINDRICAL_SURFACE('',#188,3.5);
+#187 = CYLINDRICAL_SURFACE('',#188,3.45);
 #188 = AXIS2_PLACEMENT_3D('',#189,#190,#191);
 #189 = CARTESIAN_POINT('',(-1.,58.,21.5));
 #190 = DIRECTION('',(1.,0.,0.));

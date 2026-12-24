@@ -74,11 +74,11 @@ D6 (GPIO16) ----[ 1 kΩ ]---- push button ---- GND
 
 The off button uses **endpoint 11**. Endpoint 10 remains the battery warning. Leave D6 unconnected and the blueprint input empty if you skip the button.
 
-| Left wall · 7.0 mm opening | Button fit test · center hole matches the tray |
+| Left wall · 6.9 mm opening | Button fit test · center hole matches the tray |
 |:---:|:---:|
-| ![7.0 mm mounting hole near the rear of the left wall](Case/LeftPanel.png) | ![From the notched end, the holes are 6.8, 7.0 and 7.2 mm](Case/ButtonFitTest.png) |
+| ![6.9 mm mounting hole near the rear of the left wall](Case/LeftPanel.png) | ![From the notched end, the holes are 6.8, 6.9 and 7.0 mm](Case/ButtonFitTest.png) |
 
-The **7.0 mm** opening allows 0.20 mm of nominal clearance per side for a 6.6 mm barrel. Print the [button fit test](Case/ButtonFitTest.stl) upright with your tray settings. Try the center hole first. See the [case guide](Case/README.md#left-side-off-button) for mounting dimensions and fit adjustments.
+The **6.9 mm** opening allows 0.15 mm of nominal clearance per side for a 6.6 mm barrel. Print the [button fit test](Case/ButtonFitTest.stl) upright with your tray settings. Try the center hole first. See the [case guide](Case/README.md#left-side-off-button) for mounting dimensions and fit adjustments.
 
 ### Rapid presses (diagnostic firmware)
 
