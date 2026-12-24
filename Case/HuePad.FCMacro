@@ -8,7 +8,7 @@ pitch=19.05
 opening=14.00
 clip_thickness=1.35
 relief=pitch-1.6
-H=26
+H=39  # 24 mm plug height above floor datum + 6 mm wire space + 9 mm switch projection
 def box(x,y,z,w,d,h):
     return Part.makeBox(w,d,h,V(x,y,z))
 def rounded(x,y,z,w,d,h,r):
@@ -18,9 +18,9 @@ def cyl(x,y,z,r,h):
     return Part.makeCylinder(r,h,V(x,y,z))
 # M2.5 heat-set insert, 3 mm long, 3.5 mm knurl OD
 insert_bore=3.10
-def socket(part,x,y,top):
+def socket(part,x,y,top,depth=10):
     r=insert_bore/2
-    return part.cut(cyl(x,y,top-10,1.45,11)).cut(cyl(x,y,top-4,r,5)).cut(Part.makeCone(r,r+.30,.30,V(x,y,top-.30)))
+    return part.cut(cyl(x,y,top-depth,1.45,depth+1)).cut(cyl(x,y,top-4,r,5)).cut(Part.makeCone(r,r+.30,.30,V(x,y,top-.30)))
 base=rounded(0,0,0,78,78,H,7).cut(rounded(2.4,2.4,2.4,73.2,73.2,H,4.6))
 base=base.makeFillet(1.1,[e for e in base.Edges if e.BoundBox.ZMax<.01])
 plate=rounded(0,0,H,78,78,1.5,7)
@@ -43,24 +43,30 @@ for x in (4,72.5):
     base=base.fuse(rounded(x,18,2,1.5,25,4,0.7))
 for y in (10.5,49):
     base=base.fuse(rounded(15,y,2,48,1.5,4,.7))
-# XY bending beams, free through the floor. Headerless board.
+# Header-compatible mount. Cable forces go into stops at both ends.
 for x in (33,42):
     for y in (55,69.4):
         base=base.fuse(box(x,y,2,3,3,4))
-def hook(y,w,end,top):
-    pts=[V(29.7,y,7.43),V(end,y,7.43),V(end,y,7.73),V(29.7,y,top)]
-    return Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(0,w,0))
-for side in (0,1):
-    def hand(s):
-        return s.mirror(V(39,0,0),V(1,0,0)) if side else s
-    base=base.cut(hand(box(26.6,53.6,-1,4.2,17.4,4)))
-    beam=box(28.5,54.5,0,1.4,17,5)
-    beam=beam.fuse(box(28.5,54.5,4.9,1.4,2,3.9)).fuse(hook(55,0.95,30.93,8.8))
-    base=base.fuse(hand(beam))
-    # Rear guide and retaining lip
-    base=base.fuse(hand(box(27.7,71,2,2.2,4.8,6.8))).fuse(hand(hook(73.12,1,31.1,8.8)))
-    base=base.fuse(hand(box(32.2,75.15,2,2,0.8,5.25)))
-    base=base.fuse(hand(box(31.7,52,2,3,1.9,5.35)))
+for x in (32.2,43.8):
+    base=base.fuse(box(x,75.15,2,2,.8,5.25))
+for x in (31.7,43.3):
+    base=base.fuse(box(x,52,2,3,1.9,5.35))
+# Side fences end below the header plastic. No cantilevers or floor slots.
+for x in (27.5,48.2):
+    for y in (57,69):
+        base=base.fuse(rounded(x,y,2,2.3,4,5.05,.5))
+# Two short insert posts. The bridge sits on the bosses, never on the PCB.
+seat=10.6
+points=(23,55)
+for x in points:
+    base=socket(base.fuse(cyl(x,55,2,4.2,seat-2)),x,55,seat,8)
+keeper=box(23,51,seat,32,2.5,3)
+for x in points:
+    keeper=keeper.fuse(rounded(x-4,51,seat,8,8,3,3))
+    keeper=keeper.cut(cyl(x,55,seat-1,1.5,5))
+# Rounded central tongue between headers, broad stop 0.20 mm above RF shield
+keeper=keeper.fuse(rounded(35,51,seat,8,14,3,1.8))
+keeper=keeper.fuse(rounded(35.5,59,9.45,7,5,1.3,1)).removeSplitter()
 # Rear USB shell plus 0.35 mm per side. Blind relief for cable moulding.
 def rear_slot(w,h,r,y):
     cut=box(39-w/2,y,8.855-h/2,w,79-y,h)
@@ -85,13 +91,21 @@ def export(name,s):
     mesh.write(out+name+'.stl')
 base=base.removeSplitter()
 plate=plate.removeSplitter()
+plugs=Part.makeCompound([box(x,55.6,7.25,2.6,17.85,16.75) for x in (30.08,45.32)])
+assert abs(keeper.distToShape(board)[0]-.2)<.01
+for a,b in [(keeper,board),(keeper,base),(keeper,plugs),(base,plugs),(plate,plugs),(Part.makeCompound(keys),plugs),(keeper,cell)]:
+    assert a.common(b).Volume < 1e-5
 print(board.BoundBox)
 for a,b in [(base,plate),(base,cell),(base,board),(plate,Part.makeCompound(keys)),(cell,Part.makeCompound(keys))]:
     print('intersection',a.common(b).Volume)
 export('Tray',base)
 sample=socket(rounded(0,0,0,16,16,2,2).fuse(cyl(8,8,1.9,4.35,10.1)),8,8,12)
 export('InsertTest',sample)
-mount=base.common(box(23,51,-1,32,28,30))
+printkeeper=keeper.copy()
+printkeeper.rotate(V(39,58,0),V(1,0,0),180)
+printkeeper.translate(V(0,0,seat+3))
+export('BoardRetainer',printkeeper)
+mount=base.common(box(17,50.7,-1,44,28,17))
 export('BoardFitTest',mount)
 flip=plate.copy()
 flip.rotate(V(39,39,0),V(1,0,0),180)
@@ -102,12 +116,14 @@ coupon=flip.common(box(39-(pitch+1.6)/2,39-(pitch+1.6)/2,-1,pitch+1.6,pitch+1.6,
 coupon.translate(V(-39,-39,0))
 export('ClipTest135',coupon)
 export('SwitchTest',coupon)
+show('JumperClearances',plugs,(.28,.36,.47),False)
+show('BoardRetainer',keeper,(.97,.56,.17))
 show('Tray',base,(.13,.24,.31))
 show('SwitchPlate',plate,(.76,.84,.83))
 show('BatteryEnvelope',cell,(.75,.78,.81),False)
 show('XIAO',board,(.15,.55,.42),False)
 show('SwitchClearances',Part.makeCompound(keys),(.8,.55,.15),False)
-Part.makeCompound([base,plate]).exportStep(out+'HuePad.step')
+Part.makeCompound([base,plate,keeper]).exportStep(out+'HuePad.step')
 doc.recompute()
 Gui.activeDocument().activeView().viewAxonometric()
 Gui.activeDocument().activeView().fitAll()

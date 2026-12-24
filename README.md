@@ -4,11 +4,15 @@ A battery-powered Philips Hue remote with nine color keys and an optional tenth 
 
 The design uses a Seeed Studio XIAO ESP32-C6, hand-wired mechanical switches, and a 3D-printed case with a rear USB-C charging port. ESPHome reports key presses over Zigbee to ZHA. Home Assistant runs the color automation, so the lights can stay on their existing Hue integration.
 
-| Switch plate and tray | Inside the tray |
+| 78 × 78 × 40.5 mm enclosure | Board and battery layout |
 |:---:|:---:|
-| ![FreeCAD model with nine switch openings](Case/Assembled.png) | ![Snap-in XIAO mount and battery space](Case/Interior.png) |
+| ![Nine-key plate with four screws and a recessed USB-C port](Case/Assembled.png) | ![Open tray with the XIAO behind the battery](Case/Interior.png) |
+| **Two-screw board retainer** | **Rear USB-C access** |
+| ![Orange retainer between the two upright jumper rows on the test section](Case/BoardMount.png) | ![Rear wall with the USB-C connector centered in its recess](Case/USB-C.png) |
 
-**Prototype status** — The switch fit and XIAO retention clips passed physical tests. The heat-set insert fit, fully wired assembly, firmware build, ZHA discovery, and battery life still need verification. The images above are CAD previews.
+The orange [retainer](Case/BoardRetainer.stl) fits between the GPIO headers. The blue-gray bars show the space reserved for jumper plugs. The light gray block represents the battery. Only the tray, switch plate, and retainer are printed for the finished case. The six screw heads are shown for assembly reference.
+
+**Prototype status** — The switches passed a physical fit test. The revised board retainer awaits testing. The heat-set insert fit, fully wired assembly, firmware build, ZHA discovery, and battery life still need verification. The images above are CAD previews.
 
 ## Which YAML goes where?
 
@@ -23,14 +27,14 @@ The firmware declares **ESPHome 2026.12.0 or later**. Check your installed versi
 
 | Quantity | Part |
 |---:|---|
-| 1 | Seeed Studio XIAO ESP32-C6 without headers |
+| 1 | Seeed Studio XIAO ESP32-C6 with upright headers and push-on female jumper leads |
 | 1 each | Normally open momentary push button and 1 kΩ series resistor for the optional off button |
 | 9 | Akko Creamy Cyan clicky switches |
 | 9 | Blank 1u MX-compatible keycaps in your preset colors |
 | 1 | MakerFocus 3.7 V, 3000 mAh rechargeable LiPo, nominally 65 × 35 × 10 mm |
 | 1 pair | 1.25 mm two-pin battery connector and matching lead |
-| 1 each | PLA [tray](Case/Tray.stl) and [switch plate](Case/SwitchPlate.stl) |
-| 4 each | M2.5 brass heat-set inserts, 3 mm long × 3.5 mm outside diameter, and M2.5 × 6 mm pan-head machine screws |
+| 1 each | PLA [tray](Case/Tray.stl), [board retainer](Case/BoardRetainer.stl) and [switch plate](Case/SwitchPlate.stl) |
+| 6 each | M2.5 brass heat-set inserts, 3 mm long × 3.5 mm outside diameter, and M2.5 × 6 mm pan-head machine screws |
 | 2 | 200 kΩ resistors (1% recommended) for the battery divider |
 | As needed | Insulated hookup wire, solder, and 1 mm removable battery mounting tape |
 
@@ -38,12 +42,12 @@ See [parts.csv](parts.csv) for product links, [board documentation](ESP32C6_Docs
 
 ## Print and assemble
 
-The case measures **78 × 78 × 27.5 mm** before switches and keycaps. The [case guide](Case/README.md) covers Bambu P1S settings, board installation, and assembly clearances.
+The case measures **78 × 78 × 40.5 mm** before switches and keycaps. The [case guide](Case/README.md) covers Bambu P1S settings, board installation, and assembly clearances.
 
-1. Print the [switch sample](Case/ClipTest135.stl), [board mount](Case/BoardFitTest.stl), and [insert post](Case/InsertTest.stl) in the same PLA as the case. The current plate uses 14.00 mm square openings, 1.35 mm clip lips, and 19.05 mm key spacing.
-2. Print the tray upright and the plate face down with the ribs up. Check that the slicer preview preserves the 1.35 mm lips. Heat-set the inserts flush in the empty tray and let them cool.
+1. Print the [switch sample](Case/ClipTest135.stl), [board test section](Case/BoardFitTest.stl) with its [retainer](Case/BoardRetainer.stl), and [insert post](Case/InsertTest.stl) in the same PLA as the case. The current plate uses 14.00 mm square openings, 1.35 mm clip lips, and 19.05 mm key spacing.
+2. Print the tray upright and the plate face down with the ribs up. Check that the slicer preview preserves the 1.35 mm lips. Heat-set all six inserts flush in the empty tray and let them cool.
 3. Seat the switches from the smooth side of the plate. Wire them using the table below with USB and battery power disconnected. Leave enough slack to lift the plate for servicing.
-4. Slide the USB end of the XIAO under the fixed tabs and snap the opposite end into the two flexible clips. Check the USB cable fits. Test all installed buttons on USB power before fitting the battery.
+4. Guide the USB end into the opening and lower the board onto its supports. Secure the retainer to the two short posts with two M2.5 × 6 mm screws. Its tongue fits between the header rows. Connect the jumper leads. Check the USB cable fits. Test all installed buttons on USB power before fitting the battery.
 5. Disconnect USB. Verify connector polarity against [Seeed’s battery wiring guide](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/#battery-usage) before connecting the cell to the battery pads. Secure the pack flat between the guides with removable tape.
 6. Check that switch pins, solder joints, and wires clear the battery pouch. The plate should rest on the posts without pressure. Fit the four machine screws and tighten gently.
 

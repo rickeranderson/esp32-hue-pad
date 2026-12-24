@@ -1,19 +1,28 @@
 # Hue Pad | PLA prototype
 
-78 x 78 x 27.5 mm before switches and caps. The rear has a 9.64 x 3.91 mm rounded USB opening with a 16 x 9 mm cable recess 1.3 mm deep. All STL files are oriented for printing.
+78 x 78 x 40.5 mm before switches and caps. The rear has a 9.64 x 3.91 mm rounded USB opening with a 16 x 9 mm cable recess 1.3 mm deep. All STL files are oriented for printing.
 
-Before installing electronics, print InsertTest.stl and try one M2.5 insert (3 mm long, 3.5 mm knurl OD). The 3.10 mm trial bore is 4 mm deep with a 0.30 mm entry chamfer and 2.90 mm screw clearance to 10 mm total depth. Check against your supplier drawing. Heat-set all four inserts flush in the bare tray and let them cool before assembly.
+| 78 × 78 × 40.5 mm enclosure | Board and battery layout |
+|:---:|:---:|
+| ![Nine-key plate with four screws and a recessed USB-C port](Assembled.png) | ![Open tray with the XIAO behind the battery](Interior.png) |
+| **Two-screw board retainer** | **Rear USB-C access** |
+| ![Orange retainer between the two upright jumper rows on the test section](BoardMount.png) | ![Rear wall with the USB-C connector centered in its recess](USB-C.png) |
+
+The orange [retainer](BoardRetainer.stl) fits between the GPIO headers. The blue-gray bars show the space reserved for jumper plugs. The light gray block represents the battery. Only the tray, switch plate, and retainer are printed for the finished case. The six screw heads are shown for assembly reference.
+
+Before installing electronics, print InsertTest.stl and try one M2.5 insert (3 mm long, 3.5 mm knurl OD). The 3.10 mm trial bore is 4 mm deep with a 0.30 mm entry chamfer and 2.90 mm screw clearance to 10 mm total depth. Check against your supplier drawing. Heat-set all six inserts (four tall corner posts and two short board posts) flush in the bare tray and let them cool before assembly.
 
 1. Print ClipTest135.stl (also exported as SwitchTest.stl). It copies the center opening and ribs. Insert from the bed side. Check both clips latch and test for play in both directions. The 14.00 mm opening has a 1.35 mm lip. The perimeter remains 1.50 mm. ClipTest14 and ClipTest15 are older 14.15 mm openings. Reimport the new STL into any saved slicer project.
 2. Print the plate and test piece ribs up. To target the lip height, try a 0.15 mm first layer and 0.10 mm subsequent layers. Check in preview that the lip ends at 1.35 mm. Inspect for first-layer flare if the switch binds. For the upright tray start with a P1S 0.4 mm nozzle, 0.20 mm layers, 4 walls and 20% gyroid. Inspect the USB bridge. No supports intended.
-3. Print BoardFitTest upright first. Leave the two floor slots free of supports and brim. Check the arms flex outward freely. Fit the headerless XIAO before installing the battery. Keep solder and leads clear of all four support pads and corner hooks. With the battery end of the board raised about 2 mm, guide the USB end under the fixed rear lips into the port opening. Spread the two free arm tips gently outward just enough to clear the board and lower it onto the pads. Release both arms and check the lips engage. Test your cable and check for play. To remove, disconnect the cable, spread the arms, lift the battery end and slide the board away from the port. Avoid forcing PLA clips. No board adhesive is needed.
+3. Print **BoardFitTest.stl** and **BoardRetainer.stl** together in their supplied orientations. The test section reproduces the tray floor, both short posts, stops and USB opening. It needs two inserts. The retainer is reusable in the final tray. With the retainer removed, lift the battery end of the board about 2 mm, feed the USB end into the opening, and lower the PCB onto the four pads. Check that solder tails clear the floor (3.6 mm nominal gap) and the cable seats. Mount the retainer with its broad flat face up and its raised underside pad facing the metal shield. Use two M2.5 x 6 mm pan-head screws. The ends seat on the short posts. The pad limits lift with a nominal 0.20 mm gap above the shield. Stop if the board bends or the ends will not seat. Remove both screws before lifting the board.
 4. Mount the 65 x 35 x 10 mm cell flat with removable 1 mm battery mounting tape between the guides. Route leads around the end of the divider. The CAD battery is a nominal envelope. Check actual seams, leads and connector fit.
-5. Install switches on 19.05 mm centers. Hand-wire without headers. Keep pins, solder and wiring clear of the pouch. The 9 mm switch projection assumed below the plate leaves 3.6 mm above the nominal taped cell. Check the actual build before closing. Do not force the lid down.
+5. Install switches on 19.05 mm centers. Use upright headers on the XIAO and route push-on jumper leads away from switch pins. Keep pins, solder and wiring clear of the pouch. The 9 mm switch projection assumed below the plate leaves 16.6 mm above the nominal taped cell. Check the actual build before closing. Do not force the lid down.
 6. Fasten the plate with four M2.5 x 6 mm pan-head machine screws. Tighten gently.
 
-In FreeCAD show SwitchPlate and hide XIAO and BatteryEnvelope to inspect the exterior. SwitchClearances represents simplified envelopes. The STEP contains the casing only. USB cable fit and clearance with the complete wiring harness remain unconfirmed.
+In FreeCAD show SwitchPlate and hide XIAO, BoardRetainer, JumperClearances and BatteryEnvelope to inspect the exterior. SwitchClearances represents simplified envelopes. The STEP contains the casing only. USB cable fit and clearance with the complete wiring harness remain unconfirmed.
 
 ## Physical fit tests
 
-Rick confirmed that the switch plate with 14.00 mm square openings and 1.35 mm clip lips passed the fit test. The XIAO ESP32-C6 retention clips also passed. Use these versions as the baseline for future changes.
+The 14.00 mm openings and 1.35 mm lips passed the switch fit test. The screw-mounted retainer supersedes the fragile snap arms. Reprint the tray and add the separate retainer. The original switch plate still fits.
 
+The new mount awaits a physical test. Each jumper row is modeled as a 2.60 mm wide strip reaching 16.75 mm above the PCB top. This leaves 6 mm for wires under the assumed 9 mm switch projection. Check your actual plugs, wire bend and solder joints before closing. The cut-down test piece checks the board mount only. It does not include the switch plate. For more room, increase H in the macro by the extra height needed and regenerate the tray.
