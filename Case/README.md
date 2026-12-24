@@ -12,9 +12,17 @@ The orange [retainer](BoardRetainer.stl) fits between the GPIO headers. The blue
 
 ## Left-side off button
 
-![Left panel with a 7.0 mm hole near the USB end](LeftPanel.png)
+| Left wall · 7.0 mm opening | Button fit test · center hole matches the tray |
+|:---:|:---:|
+| ![7.0 mm mounting hole near the rear of the left wall](LeftPanel.png) | ![From the notched end, the holes are 6.8, 7.0 and 7.2 mm](ButtonFitTest.png) |
 
-With the USB port at the back, the left wall has a 7.0 mm hole centered 20 mm from the rear and 21.5 mm above the base. Print [ButtonFitTest.stl](ButtonFitTest.stl) upright using the tray settings. Starting at the notched end, the three holes measure 6.8, 7.0 and 7.2 mm in CAD. The center hole matches the tray and gives 0.20 mm nominal clearance per side. If a different hole fits better, set button_diameter in the macro to that size before regenerating the tray. Check the 6.6 mm barrel fits and the mounting hardware can grip the 2.4 mm wall. A 14 mm diameter by 17 mm deep space behind the wall clears the modeled parts. Check the actual terminals and wiring before assembly.
+With USB-C at the back, the hole center is **20 mm from the rear edge** and **21.5 mm above the base**. The wall is 2.4 mm thick.
+
+1. Print [ButtonFitTest.stl](ButtonFitTest.stl) upright on its flat foot using the same settings as the tray. The size labels appear only in the rendering.
+2. Start with the **7.0 mm center hole**. A 6.6 mm barrel has 0.20 mm nominal clearance per side. Check that the barrel slides through without forcing it and the fastener grips the wall.
+3. For a tighter fit, try **6.8 mm** under the notch. For more clearance, try **7.2 mm** at the opposite end. If another size works better, set `button_diameter` in [HuePad.FCMacro](HuePad.FCMacro) to that diameter and regenerate the tray before printing.
+
+The model leaves a 14 mm diameter space extending 17 mm inward from the wall. Check that the actual button body, terminals and wires clear the board retainer and switches before closing the case.
 
 ## Assembly
 
