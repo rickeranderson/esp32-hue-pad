@@ -18,7 +18,9 @@ Both outlines are recessed 0.6 mm into the tray. The previews darken the grooves
 
 The orange [retainer](Case/BoardRetainer.stl) fits between the GPIO headers. The blue-gray bars show the space reserved for jumper plugs. The light gray block represents the battery. Only the tray, switch plate, and retainer are printed for the finished case. The six screw heads are shown for assembly reference.
 
-**Prototype status** — The switches passed a physical fit test. The revised board retainer awaits testing. The heat-set insert fit, fully wired assembly, ZHA discovery, and battery life still need verification. The images above are CAD previews.
+**Prototype status** — The switches passed a physical fit test. The current tray replaces the two small USB insertion stops shown in the earlier previews with 4.9 mm deep supports joined to the screw posts and battery divider. The 6 mm center gap leaves room for leads. The new supports await a physical test.
+
+**Upgrading an existing case** — Reuse the plate and retainer. Try the updated [board test section](Case/BoardFitTest.stl) first. With the retainer screwed down and the battery disconnected, insert and remove your usual USB-C cable several times. Check that the plug seats fully, both supports stay intact, and the board stays seated. Then print the [replacement tray](Case/Tray.stl).
 
 ## Which YAML goes where?
 
@@ -41,7 +43,7 @@ The firmware declares **ESPHome 2026.12.0 or later**. Check your installed versi
 | 1 | MakerFocus 3.7 V, 3000 mAh rechargeable LiPo, nominally 65 × 35 × 10 mm |
 | 1 pair | 1.25 mm two-pin battery connector and matching lead |
 | 1 each | PLA [tray](Case/Tray.stl), [board retainer](Case/BoardRetainer.stl) and [switch plate](Case/SwitchPlate.stl) |
-| 6 each | M2.5 brass heat-set inserts, 3 mm long (3.14 mm measured diameter, 3.16 mm CAD bore), and M2.5 × 6 mm pan-head machine screws |
+| 6 each | M2.5 brass heat-set inserts, 3 mm long (3.14 mm measured diameter, 3.18 mm CAD bore), and M2.5 × 6 mm pan-head machine screws |
 | 2 | 200 kΩ resistors (1% recommended) for the battery divider |
 | As needed | Insulated hookup wire, solder, and 1 mm removable battery mounting tape |
 

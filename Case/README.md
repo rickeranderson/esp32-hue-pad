@@ -32,7 +32,7 @@ The model leaves a 14 mm diameter space extending 17 mm inward from the wall. Ch
 
 ## Assembly
 
-Print [InsertTest.stl](InsertTest.stl) before the tray. All six posts use a **3.16 mm bore**, 4 mm deep, with a 0.30 mm entry chamfer. The 2.90 mm screw clearance extends to 10 mm total depth in the corner posts and 8 mm in the retainer posts.
+Print [InsertTest.stl](InsertTest.stl) before the tray. All six posts use a **3.18 mm bore**, 4 mm deep, with a 0.30 mm entry chamfer. The 2.90 mm screw clearance extends to 10 mm total depth in the corner posts and 8 mm in the retainer posts.
 
 The inserts measured 3.14 mm. The previous print needed a drill bit measuring 3.16 mm to seat them before heat pressing. Printed holes can still come out undersized. Check that the insert starts square and the knurls grip after cooling. If the full knurled body slides in freely while cold, use a smaller `insert_bore` in the macro and retest.
 

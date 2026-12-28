@@ -16,8 +16,8 @@ def rounded(x,y,z,w,d,h,r):
     return a.makeFillet(r,[e for e in a.Edges if e.BoundBox.ZLength>h-.01])
 def cyl(x,y,z,r,h):
     return Part.makeCylinder(r,h,V(x,y,z))
-# M2.5 heat-set insert, 3 mm long, 3.16 mm bore matches the measured drill bit
-insert_bore=3.16
+# M2.5 heat-set insert, 3 mm long, 3.18 mm nominal bore
+insert_bore=3.18
 def socket(part,x,y,top,depth=10):
     r=insert_bore/2
     return part.cut(cyl(x,y,top-depth,1.45,depth+1)).cut(cyl(x,y,top-4,r,5)).cut(Part.makeCone(r,r+.30,.30,V(x,y,top-.30)))
@@ -49,8 +49,11 @@ for x in (33,42):
         base=base.fuse(box(x,y,2,3,3,4))
 for x in (32.2,43.8):
     base=base.fuse(box(x,75.15,2,2,.8,5.25))
-for x in (31.7,43.3):
-    base=base.fuse(box(x,52,2,3,1.9,5.35))
+# USB insertion pushes toward -Y. Tie each half of the stop into the
+# battery divider and its insert boss, keeping the centre open for leads.
+stop_y=53.9
+for x in (25,42):
+    base=base.fuse(box(x,49,2,11,stop_y-49,5.2))
 # Side fences end below the header plastic. No cantilevers or floor slots.
 for x in (27.5,48.2):
     for y in (57,69):
@@ -108,7 +111,12 @@ for a,b in [(keeper,board),(keeper,base),(keeper,plugs),(base,plugs),(plate,plug
 print(board.BoundBox)
 for a,b in [(base,plate),(base,cell),(base,board),(plate,Part.makeCompound(keys)),(cell,Part.makeCompound(keys))]:
     print('intersection',a.common(b).Volume)
-mount=base.common(box(17,50.7,-1,44,28,17))
+assert base.common(board).Volume < 1e-5
+for x in (31,43):
+    face=box(x,stop_y-.5,6.1,4,.5,1)
+    assert abs(face.common(base).Volume-face.Volume)<1e-5
+    assert abs(face.distToShape(board)[0]-.145)<.01
+mount=base.common(box(17,48.9,-1,44,30,17))
 # Engrave the supplied fox. Its SVG stores polygon points in CAD coordinates.
 import xml.etree.ElementTree as ET
 fox_depth=0.6
