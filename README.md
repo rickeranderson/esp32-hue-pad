@@ -48,7 +48,7 @@ The firmware declares **ESPHome 2026.12.0 or later**. Check your installed versi
 | 1 pair | 1.25 mm two-pin battery connector and matching lead |
 | 1 each | PLA [tray](Case/Tray.stl), [board retainer](Case/BoardRetainer.stl) and [switch plate](Case/SwitchPlate.stl) |
 | 6 each | M2.5 brass heat-set inserts, 3 mm long (3.14 mm measured diameter, 3.18 mm CAD bore), and M2.5 × 6 mm pan-head machine screws |
-| 2 | 200 kΩ resistors (1% recommended) for the battery divider |
+| 2 or 4 | Two 200 kΩ resistors or four 100 kΩ resistors (1% recommended) for the V2 battery divider |
 | As needed | Insulated hookup wire, solder, and 1 mm removable battery mounting tape |
 
 See [parts.csv](parts.csv) for product links, [board documentation](ESP32C6_Docs/) for the pinout and schematic, and [battery references](Battery_Docs/) for the pack dimensions.
@@ -75,6 +75,23 @@ View the pad from above with USB-C at the back. Number the keys left to right, s
 | 🟣 **7 · Purple**<br>D8 / GPIO19 | 🩷 **8 · Pink**<br>D9 / GPIO20 | ⚪ **9 · Warm white**<br>D10 / GPIO18 |
 
 The bottom row starts at **D8**. V1 leaves D6 and D7 unused. The nine color keys use Zigbee endpoints 1–9.
+
+### Wiring schematics
+
+Choose the diagram for your hardware. **D0 connects to Key 1 on V1 and to the battery divider on V2.** The diagrams group pins by function. Follow the pin labels on the board for physical placement.
+
+[Open V2 at full size](wiring-v2.svg) · [Open V1 at full size](wiring-v1.svg)
+
+![V2 wiring with nine color keys, a side button through 1 kΩ on D6, and a four-resistor divider feeding D0](wiring-v2.svg)
+
+For V2, connect D0 to the junction between R2 and R3. If using two 200 kΩ resistors, replace R1 and R2 with one and R3 and R4 with the other.
+
+<details>
+<summary>V1 wiring diagram · nine keys without battery monitoring</summary>
+
+![V1 wiring with Key 1 on D0, nine switches sharing ground, and a LiPo connected to the battery pads](wiring-v1.svg)
+
+</details>
 
 ### Key 10 · Lights off (V2 only)
 

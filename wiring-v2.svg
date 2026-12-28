@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" font-family="Arial, sans-serif" fill="#18334a">
+<title>Hue Pad V2 wiring schematic</title>
+<rect x="0" y="0" width="1120" height="800" rx="0" fill="#f7fafb"/>
+<rect x="0" y="0" width="1120" height="84" rx="0" fill="#18334a"/>
+<text x="36" y="53" font-size="32" fill="white" font-weight="700" text-anchor="start">Hue Pad   /   V2 wiring</text>
+<text x="1080" y="51" font-size="20" fill="#c4e6e2" font-weight="400" text-anchor="end">XIAO ESP32-C6    •    Logical schematic</text>
+<text x="36" y="129" font-size="17" fill="#00786c" font-weight="700" text-anchor="start">NORMALLY OPEN   /   ACTIVE LOW</text>
+<rect x="433" y="105" width="234" height="601" rx="16" fill="#18334a"/>
+<text x="550" y="139" font-size="21" fill="white" font-weight="700" text-anchor="middle">XIAO ESP32-C6</text>
+<path d="M45 179 V670 H433" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<text x="66" y="170" font-size="17" fill="#18334a" font-weight="700" text-anchor="start">K1   Red</text>
+<path d="M45 179 H202 l43 -19 M250 179 H433" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="45" cy="179" r="4" fill="#18334a" stroke="#18334a" stroke-width="2"/>
+<circle cx="202" cy="179" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<circle cx="250" cy="179" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<text x="451" y="185" font-size="19" fill="white" font-weight="700" text-anchor="start">D7</text>
+<text x="515" y="185" font-size="17" fill="#bee3e1" font-weight="400" text-anchor="start">GPIO17</text>
+<text x="66" y="219" font-size="17" fill="#18334a" font-weight="700" text-anchor="start">K2   Orange</text>
+<path d="M45 228 H202 l43 -19 M250 228 H433" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="45" cy="228" r="4" fill="#18334a" stroke="#18334a" stroke-width="2"/>
+<circle cx="202" cy="228" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<circle cx="250" cy="228" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<text x="451" y="234" font-size="19" fill="white" font-weight="700" text-anchor="start">D1</text>
+<text x="515" y="234" font-size="17" fill="#bee3e1" font-weight="400" text-anchor="start">GPIO1</text>
+<text x="66" y="268" font-size="17" fill="#18334a" font-weight="700" text-anchor="start">K3   Yellow</text>
+<path d="M45 277 H202 l43 -19 M250 277 H433" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="45" cy="277" r="4" fill="#18334a" stroke="#18334a" stroke-width="2"/>
+<circle cx="202" cy="277" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<circle cx="250" cy="277" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<text x="451" y="283" font-size="19" fill="white" font-weight="700" text-anchor="start">D2</text>
+<text x="515" y="283" font-size="17" fill="#bee3e1" font-weight="400" text-anchor="start">GPIO2</text>
+<text x="66" y="317" font-size="17" fill="#18334a" font-weight="700" text-anchor="start">K4   Green</text>
+<path d="M45 326 H202 l43 -19 M250 326 H433" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="45" cy="326" r="4" fill="#18334a" stroke="#18334a" stroke-width="2"/>
+<circle cx="202" cy="326" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<circle cx="250" cy="326" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<text x="451" y="332" font-size="19" fill="white" font-weight="700" text-anchor="start">D3</text>
+<text x="515" y="332" font-size="17" fill="#bee3e1" font-weight="400" text-anchor="start">GPIO21</text>
+<text x="66" y="366" font-size="17" fill="#18334a" font-weight="700" text-anchor="start">K5   Cyan</text>
+<path d="M45 375 H202 l43 -19 M250 375 H433" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="45" cy="375" r="4" fill="#18334a" stroke="#18334a" stroke-width="2"/>
+<circle cx="202" cy="375" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<circle cx="250" cy="375" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<text x="451" y="381" font-size="19" fill="white" font-weight="700" text-anchor="start">D4</text>
+<text x="515" y="381" font-size="17" fill="#bee3e1" font-weight="400" text-anchor="start">GPIO22</text>
+<text x="66" y="415" font-size="17" fill="#18334a" font-weight="700" text-anchor="start">K6   Blue</text>
+<path d="M45 424 H202 l43 -19 M250 424 H433" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="45" cy="424" r="4" fill="#18334a" stroke="#18334a" stroke-width="2"/>
+<circle cx="202" cy="424" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<circle cx="250" cy="424" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<text x="451" y="430" font-size="19" fill="white" font-weight="700" text-anchor="start">D5</text>
+<text x="515" y="430" font-size="17" fill="#bee3e1" font-weight="400" text-anchor="start">GPIO23</text>
+<text x="66" y="464" font-size="17" fill="#18334a" font-weight="700" text-anchor="start">K7   Purple</text>
+<path d="M45 473 H202 l43 -19 M250 473 H433" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="45" cy="473" r="4" fill="#18334a" stroke="#18334a" stroke-width="2"/>
+<circle cx="202" cy="473" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<circle cx="250" cy="473" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<text x="451" y="479" font-size="19" fill="white" font-weight="700" text-anchor="start">D8</text>
+<text x="515" y="479" font-size="17" fill="#bee3e1" font-weight="400" text-anchor="start">GPIO19</text>
+<text x="66" y="513" font-size="17" fill="#18334a" font-weight="700" text-anchor="start">K8   Pink</text>
+<path d="M45 522 H202 l43 -19 M250 522 H433" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="45" cy="522" r="4" fill="#18334a" stroke="#18334a" stroke-width="2"/>
+<circle cx="202" cy="522" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<circle cx="250" cy="522" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<text x="451" y="528" font-size="19" fill="white" font-weight="700" text-anchor="start">D9</text>
+<text x="515" y="528" font-size="17" fill="#bee3e1" font-weight="400" text-anchor="start">GPIO20</text>
+<text x="66" y="562" font-size="17" fill="#18334a" font-weight="700" text-anchor="start">K9   Warm white</text>
+<path d="M45 571 H202 l43 -19 M250 571 H433" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="45" cy="571" r="4" fill="#18334a" stroke="#18334a" stroke-width="2"/>
+<circle cx="202" cy="571" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<circle cx="250" cy="571" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<text x="451" y="577" font-size="19" fill="white" font-weight="700" text-anchor="start">D10</text>
+<text x="515" y="577" font-size="17" fill="#bee3e1" font-weight="400" text-anchor="start">GPIO18</text>
+<text x="66" y="611" font-size="17" fill="#18334a" font-weight="700" text-anchor="start">K10   Off</text>
+<path d="M45 620 H202 l43 -19 M250 620 H302" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="45" cy="620" r="4" fill="#18334a" stroke="#18334a" stroke-width="2"/>
+<circle cx="202" cy="620" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<circle cx="250" cy="620" r="4" fill="white" stroke="#18334a" stroke-width="2"/>
+<path d="M302 620 v-8 h68 v16 h-68 v-8 M370 620 H433" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<text x="336" y="601" font-size="17" fill="#18334a" font-weight="700" text-anchor="middle">1 kΩ</text>
+<text x="451" y="626" font-size="19" fill="white" font-weight="700" text-anchor="start">D6</text>
+<text x="515" y="626" font-size="17" fill="#bee3e1" font-weight="400" text-anchor="start">GPIO16</text>
+<text x="451" y="676" font-size="18" fill="white" font-weight="700" text-anchor="start">GND</text>
+<text x="701" y="129" font-size="17" fill="#00786c" font-weight="700" text-anchor="start">BATTERY   /   UNDERSIDE PADS</text>
+<text x="650" y="185" font-size="18" fill="white" font-weight="700" text-anchor="end">BAT+</text>
+<text x="650" y="676" font-size="18" fill="white" font-weight="700" text-anchor="end">BAT−</text>
+<path d="M667 179 H1016 V382" fill="none" stroke="#bc3b32" stroke-width="3" stroke-linecap="round"/>
+<path d="M667 670 H1016 V414" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<path d="M982 382 h68" fill="none" stroke="#bc3b32" stroke-width="3" stroke-linecap="round"/>
+<path d="M998 414 h36" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<text x="1040" y="368" font-size="23" fill="#bc3b32" font-weight="700" text-anchor="start">+</text>
+<text x="1040" y="435" font-size="23" fill="#18334a" font-weight="700" text-anchor="start">−</text>
+<text x="940" y="478" font-size="19" fill="#18334a" font-weight="700" text-anchor="middle">1S LiPo</text>
+<text x="940" y="504" font-size="18" fill="#18334a" font-weight="400" text-anchor="middle">3.7 V</text>
+<circle cx="780" cy="179" r="4" fill="#bc3b32" stroke="#bc3b32" stroke-width="2"/>
+<circle cx="780" cy="670" r="4" fill="#18334a" stroke="#18334a" stroke-width="2"/>
+<path d="M780 179 V240 M780 284 V312 M780 356 V420" fill="none" stroke="#bc3b32" stroke-width="3" stroke-linecap="round"/>
+<path d="M780 420 V484 M780 528 V556 M780 600 V670" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<path d="M771 240 h18 v44 h-18 Z" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<text x="807" y="268" font-size="17" fill="#18334a" font-weight="400" text-anchor="start">R1   100 kΩ</text>
+<path d="M771 312 h18 v44 h-18 Z" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<text x="807" y="340" font-size="17" fill="#18334a" font-weight="400" text-anchor="start">R2   100 kΩ</text>
+<path d="M771 484 h18 v44 h-18 Z" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<text x="807" y="512" font-size="17" fill="#18334a" font-weight="400" text-anchor="start">R3   100 kΩ</text>
+<path d="M771 556 h18 v44 h-18 Z" fill="none" stroke="#18334a" stroke-width="3" stroke-linecap="round"/>
+<text x="807" y="584" font-size="17" fill="#18334a" font-weight="400" text-anchor="start">R4   100 kΩ</text>
+<path d="M667 420 H780" fill="none" stroke="#00786c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="780" cy="420" r="4" fill="#00786c" stroke="#00786c" stroke-width="2"/>
+<text x="650" y="415" font-size="18" fill="white" font-weight="700" text-anchor="end">D0 / A0</text>
+<text x="650" y="438" font-size="16" fill="#bee3e1" font-weight="400" text-anchor="end">GPIO0</text>
+<text x="799" y="426" font-size="18" fill="#00786c" font-weight="700" text-anchor="start">½ BAT+</text>
+<text x="84" y="661" font-size="17" fill="#18334a" font-weight="700" text-anchor="start">Shared ground</text>
+<rect x="32" y="729" width="1056" height="51" rx="9" fill="#e1f1ed"/>
+<text x="560" y="761" font-size="19" fill="#00786c" font-weight="700" text-anchor="middle">R1 + R2 = 200 kΩ     •     R3 + R4 = 200 kΩ     •     Only the midpoint connects to D0.</text>
+</svg>
