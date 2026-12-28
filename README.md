@@ -7,8 +7,12 @@ The design uses a Seeed Studio XIAO ESP32-C6, hand-wired mechanical switches, an
 | 78 × 78 × 40.5 mm enclosure | Board and battery layout |
 |:---:|:---:|
 | ![Nine-key plate with four screws and a recessed USB-C port](Case/Assembled.png) | ![Open tray with the XIAO behind the battery](Case/Interior.png) |
-| **Two-screw board retainer** | **Rear USB-C access** |
-| ![Orange retainer between the two upright jumper rows on the test section](Case/BoardMount.png) | ![Rear wall with the USB-C connector centered in its recess](Case/USB-C.png) |
+| **Reinforced ESP32 supports** | **Board and retainer installed** |
+| ![Gold highlights mark the two supports joining the screw posts to the battery divider](Case/Supports.png) | ![ESP32 seated against the supports with the orange retainer between the jumper rows](Case/BoardMount.png) |
+| **Board contact faces viewed from the rear** | **Rear USB-C access** |
+| ![Gold support faces brace the PCB opposite the USB-C port, with a center gap for leads](Case/BackStops.png) | ![Rear wall with the USB-C connector centered in its recess](Case/USB-C.png) |
+
+The gold highlights show the **4.9 mm deep supports** printed as part of the tray. They brace the board against USB-C insertion force and leave a 6 mm gap for leads. The [board fit test](Case/BoardFitTest.stl) includes both supports.
 
 | Front engraving | Underside engraving |
 |:---:|:---:|
@@ -18,7 +22,7 @@ Both outlines are recessed 0.6 mm into the tray. The previews darken the grooves
 
 The orange [retainer](Case/BoardRetainer.stl) fits between the GPIO headers. The blue-gray bars show the space reserved for jumper plugs. The light gray block represents the battery. Only the tray, switch plate, and retainer are printed for the finished case. The six screw heads are shown for assembly reference.
 
-**Prototype status** — The switches passed a physical fit test. The current tray replaces the two small USB insertion stops shown in the earlier previews with 4.9 mm deep supports joined to the screw posts and battery divider. The 6 mm center gap leaves room for leads. The new supports await a physical test.
+**Prototype status** — The switches passed a physical fit test. The new supports await a physical test.
 
 **Upgrading an existing case** — Reuse the plate and retainer. Try the updated [board test section](Case/BoardFitTest.stl) first. With the retainer screwed down and the battery disconnected, insert and remove your usual USB-C cable several times. Check that the plug seats fully, both supports stay intact, and the board stays seated. Then print the [replacement tray](Case/Tray.stl).
 

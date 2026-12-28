@@ -5,8 +5,12 @@
 | 78 × 78 × 40.5 mm enclosure | Board and battery layout |
 |:---:|:---:|
 | ![Nine-key plate with four screws and a recessed USB-C port](Assembled.png) | ![Open tray with the XIAO behind the battery](Interior.png) |
-| **Two-screw board retainer** | **Rear USB-C access** |
-| ![Orange retainer between the two upright jumper rows on the test section](BoardMount.png) | ![Rear wall with the USB-C connector centered in its recess](USB-C.png) |
+| **Reinforced ESP32 supports** | **Board and retainer installed** |
+| ![Gold highlights mark the two supports joining the screw posts to the battery divider](Supports.png) | ![ESP32 seated against the supports with the orange retainer between the jumper rows](BoardMount.png) |
+| **Board contact faces viewed from the rear** | **Rear USB-C access** |
+| ![Gold support faces brace the PCB opposite the USB-C port, with a center gap for leads](BackStops.png) | ![Rear wall with the USB-C connector centered in its recess](USB-C.png) |
+
+The gold highlights show the **4.9 mm deep supports** printed as part of the tray. They brace the board against USB-C insertion force and leave a 6 mm gap for leads. The [board fit test](BoardFitTest.stl) includes both supports.
 
 | Front engraving | Underside engraving |
 |:---:|:---:|
